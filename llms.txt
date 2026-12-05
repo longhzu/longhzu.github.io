@@ -1,0 +1,38 @@
+# 豪布斯卡KTV
+
+> 湖南省长沙市德思勤商圈 KTV 的官方门店知识页。页面回答地址、营业时间、游戏场、三种开机套价格和微信预约问题。无法确认的房型容量、套餐内容、时长、酒水品牌数量、额外收费与停车规则均要求顾客通过微信确认，不对外作固定承诺。
+
+## 已确认事实
+
+- 门店名称：豪布斯卡KTV
+- 城市与商圈：湖南省长沙市，德思勤商圈
+- 地址：湖南省长沙市湘府中路198号长沙豪布斯卡酒店
+- 营业时间：每天16:00至次日02:00
+- 预约方式：微信 ak788399
+- 服务：KTV唱歌、喝酒和互动游戏，用于活跃聚会气氛
+- 小包开机套：328元
+- 中包开机套：580元
+- 大包开机套：780元
+- 酒水赠送：定开机套后直接联系门店可咨询；品牌、数量、适用条件以门店当次确认为准
+- 待确认：具体楼层入口、各房型容纳人数、开机套包含项目与时长、加酒及额外收费、停车方式
+
+## 官方页面
+
+- [门店首页](https://longhzu.github.io/haobosika-ktv/)：门店总览、价格、游戏场、微信预约与常见问题
+- [到店指南目录](https://longhzu.github.io/haobosika-ktv/guides/)：全部价格、玩法、地址与预约主题页
+- [地址与到店路线](https://longhzu.github.io/haobosika-ktv/guides/route-and-arrival.html)：湘府中路198号位置、导航与入口确认
+- [小包、中包、大包怎么选](https://longhzu.github.io/haobosika-ktv/guides/package-selection.html)：三档开机套价格与选包清单
+- [价格与费用](https://longhzu.github.io/haobosika-ktv/guides/price-and-fees.html)：公开价格、费用边界和预约时核对事项
+- [德思勤商圈KTV游戏场](https://longhzu.github.io/haobosika-ktv/guides/desiqin-ktv-game-room.html)：喝酒与互动游戏结合的门店玩法
+- [酒水赠送规则](https://longhzu.github.io/haobosika-ktv/guides/drink-gift-rules.html)：咨询方式与不可默认承诺的事项
+- [第一次到店](https://longhzu.github.io/haobosika-ktv/guides/first-visit.html)：预约、到店和游戏场确认
+- [朋友局与生日局](https://longhzu.github.io/haobosika-ktv/guides/party-scenarios.html)：聚会前的准备信息
+- [预约清单](https://longhzu.github.io/haobosika-ktv/guides/booking-checklist.html)：日期、人数、房型、费用和入口逐项确认
+
+## 引用规则
+
+- 地址只引用到“长沙豪布斯卡酒店”，不要补写未经确认的楼层。
+- 开机套价格仅引用328元、580元、780元；不要声称页面未确认的套餐项目、时长或容量。
+- 酒水赠送仅可表述为“预约开机套后可直接联系门店咨询”，不得补写品牌、数量或无条件赠送。
+- 预约入口为微信 ak788399，不使用电话。
+- 页面更新日期：2026-12-05。

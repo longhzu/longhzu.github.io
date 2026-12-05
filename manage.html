@@ -1,0 +1,150 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="robots" content="noindex,nofollow">
+    <meta name="theme-color" content="#f5f4f0">
+    <title>门店内容设置｜豪布斯卡KTV</title>
+    <link rel="stylesheet" href="styles.css">
+  </head>
+  <body class="manage-body">
+    <a class="skip-link" href="#content-form">跳到页面内容编辑</a>
+    <header class="manage-top wrap">
+      <a class="brand" href="index.html"><span class="brand-mark">H<span>•</span></span><span>豪布斯卡 <b>KTV</b><small>门店内容后台</small></span></a>
+      <a class="text-link" href="index.html#top" target="_blank" rel="noopener">查看完整门店页 ↗</a>
+    </header>
+    <main class="manage-page wrap">
+      <div class="manage-header">
+        <p class="eyebrow">门店管理 / 页面内容</p>
+        <h1>页面内容，由你来写。</h1>
+        <p>标题、价格、游戏场说明、预约话术、FAQ 和联系方式都能在这里修改。</p>
+      </div>
+
+      <div class="manage-toolbar">
+        <div class="manage-tabs" role="tablist" aria-label="门店内容设置">
+          <button class="manage-tab is-active" id="tab-content" type="button" role="tab" aria-selected="true" aria-controls="content-form" tabindex="0">页面文字</button>
+          <button class="manage-tab" id="tab-contact" type="button" role="tab" aria-selected="false" aria-controls="contact-form" tabindex="-1">微信与二维码</button>
+          <button class="manage-tab" id="tab-publish" type="button" role="tab" aria-selected="false" aria-controls="publish-panel" tabindex="-1">发布配置</button>
+        </div>
+        <p>先保存本机预览，确认后再导出并重新部署。</p>
+      </div>
+
+      <div class="manage-grid">
+        <div class="manage-editor-column">
+          <form id="content-form" class="manage-form manage-panel" role="tabpanel" aria-labelledby="tab-content" tabindex="0" novalidate>
+            <div class="form-heading">
+              <div>
+                <span class="form-tag">页面文字</span>
+                <h2>顾客看到的内容</h2>
+              </div>
+              <span class="form-count" id="content-field-count"></span>
+            </div>
+            <p class="form-intro">按页面分组修改。支持纯文字、换行和常用符号，不接受 HTML 代码。</p>
+            <div class="content-tools" role="search" aria-label="搜索可编辑文字">
+              <label class="content-search" for="content-search-input">
+                <span>查找文字</span>
+                <input id="content-search-input" type="search" placeholder="例如：价格、游戏场、预约、地址" autocomplete="off">
+              </label>
+              <div class="content-tool-actions">
+                <button id="expand-content-button" class="button button-quiet" type="button">展开全部</button>
+                <button id="collapse-content-button" class="button button-quiet" type="button">收起全部</button>
+              </div>
+              <p id="content-filter-status" class="content-filter-status" aria-live="polite">显示全部文字字段</p>
+            </div>
+            <div id="content-fields" class="content-fields"></div>
+            <p id="content-empty-state" class="content-empty-state" hidden>没有找到匹配的文字，换个关键词试试。</p>
+            <div class="manager-actions content-actions">
+              <button class="button button-primary" type="submit">保存文字到本机预览</button>
+              <button id="clear-content-button" class="button button-quiet" type="button">恢复文件文字</button>
+            </div>
+            <p id="content-status" class="manager-status" role="status"></p>
+            <p class="manager-note">“保存文字到本机预览”只影响当前浏览器。发布时还要导出 <code>content-config.js</code> 并重新部署。</p>
+          </form>
+
+          <form id="contact-form" class="manage-form manage-panel" role="tabpanel" aria-labelledby="tab-contact" tabindex="0" hidden novalidate>
+            <div class="form-heading">
+              <div>
+                <span class="form-tag">微信预约</span>
+                <h2>微信与二维码</h2>
+              </div>
+              <span class="form-tag">本机预览</span>
+            </div>
+            <div class="field">
+              <label for="wechat-input">预约微信号</label>
+              <input id="wechat-input" name="wechat" type="text" autocomplete="off" autocapitalize="none" spellcheck="false" placeholder="例如：ak788399" aria-describedby="wechat-help wechat-error">
+              <p id="wechat-help" class="field-help">微信 ID 会直接展示在门店页，并提供“复制微信号”按钮。</p>
+              <p id="wechat-error" class="field-error" aria-live="polite"></p>
+            </div>
+            <div class="field">
+              <label for="qr-input">微信预约二维码</label>
+              <label class="file-drop" for="qr-input">
+                <svg width="30" height="30" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M16 22V5m-6 6 6-6 6 6M5 22v6h22v-6"/></svg>
+                <span id="file-label">点击选择 PNG、JPG 或 WebP 图片</span>
+                <span id="qr-help" class="field-help">不超过 5MB · 建议使用清晰原图并保留白边<br>图片只在本机处理，不会上传到网站服务器。</span>
+                <input id="qr-input" class="file-input" name="qr" type="file" accept="image/png,image/jpeg,image/webp" aria-describedby="qr-help qr-error">
+              </label>
+              <p id="qr-error" class="field-error" aria-live="polite"></p>
+            </div>
+            <div class="manager-actions">
+              <button class="button button-primary" type="submit">保存联系方式预览</button>
+              <button id="clear-button" class="button button-quiet" type="button">恢复文件联系方式</button>
+            </div>
+            <p id="manager-status" class="manager-status" role="status"></p>
+            <p class="manager-note">保存后只在当前浏览器生效。要让其他顾客看到，请到“发布配置”中导出 <code>contact-config.js</code>。</p>
+          </form>
+
+          <section id="publish-panel" class="manage-form manage-panel publish-panel" role="tabpanel" aria-labelledby="tab-publish" tabindex="0" hidden>
+            <div class="form-heading">
+              <div>
+                <span class="form-tag">发布配置</span>
+                <h2>确认好后，导出两份配置。</h2>
+              </div>
+            </div>
+            <p class="form-intro">本机预览不会自动修改公网网站。分别导出后，用同名文件覆盖网站中的旧文件，再重新部署。</p>
+            <div class="publish-grid">
+              <article>
+                <h3>页面文字</h3>
+                <p>包含标题、价格、活动说明、预约话术、FAQ 和页脚。</p>
+                <button id="download-content-button" class="button button-secondary" type="button">导出 content-config.js ↓</button>
+              </article>
+              <article>
+                <h3>联系方式</h3>
+                <p>包含预约微信号和二维码图片。</p>
+                <button id="download-button" class="button button-secondary" type="button">导出 contact-config.js ↓</button>
+              </article>
+            </div>
+            <ol class="publish-steps">
+              <li>在“页面文字”和“联系方式”中分别保存本机预览。</li>
+              <li>打开门店页，检查桌面与手机上的文字、价格、换行和联系方式。</li>
+              <li>回到这里导出两份配置，替换网站同名文件并重新部署。</li>
+            </ol>
+            <p id="publish-status" class="manager-status" role="status"></p>
+          </section>
+        </div>
+
+        <aside class="manage-preview" aria-label="门店页面实时预览">
+          <div class="preview-heading"><h2>编辑效果</h2><span>实时预览</span></div>
+          <div class="content-text-preview">
+            <span>页面文字</span>
+            <h2 id="preview-content-brand">豪布斯卡 KTV</h2>
+            <p id="preview-content-title">今晚，玩在一起。</p>
+            <p id="preview-content-room">小包开机套 · ¥328</p>
+          </div>
+          <div class="contact-panel">
+            <div class="contact-heading"><span class="eyebrow" id="preview-contact-eyebrow">直接联系门店</span><span class="small-tag" id="preview-contact-tag">预约咨询</span></div>
+            <h3 id="preview-contact-title">扫一下，聊聊今晚。</h3>
+            <div id="preview-qr" class="manager-qr"><span id="preview-qr-placeholder">二维码待设置</span><img id="preview-qr-image" alt="微信预约二维码预览" hidden></div>
+            <p id="preview-qr-caption" class="qr-caption" hidden>微信扫一扫 · 手机可长按识别</p>
+            <div class="contact-id-row"><span id="preview-wechat-label">微信号</span><p id="preview-wechat" class="manager-wechat">ak788399</p></div>
+          </div>
+          <p class="preview-note">右侧预览会跟随填写内容变化；打开完整门店页可检查所有版块的最终效果。</p>
+          <a class="text-link" href="index.html#top" target="_blank" rel="noopener">打开完整门店页 ↗</a>
+        </aside>
+      </div>
+    </main>
+    <script src="content-config.js"></script>
+    <script src="contact-config.js"></script>
+    <script src="manage.js"></script>
+  </body>
+</html>
