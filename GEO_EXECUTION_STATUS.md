@@ -6,11 +6,11 @@
 
 官方门店站已经通过 GitHub Pages 公网发布，搜索和 AI 抓取入口已经开放，11 个公开 URL 已在结构化资料上线后再次提交 IndexNow。豆包和 DeepSeek 均已在登录状态下完成真实联网测试；三组非品牌问题共 6 次回答，加上新版资料上线前的单题对照，仍都没有出现豪布斯卡KTV，也没有引用 `longhzu.github.io`。当前瓶颈已从网页制作和抓取权限，转为搜索索引、地图商家实体与外部可信来源不足。
 
-正式站点：<https://longhzu.github.io/>
+正式站点：<https://haobosikaktv.pages.dev/>
 
-公开资料索引：<https://longhzu.github.io/llms.txt>
+公开资料索引：<https://haobosikaktv.pages.dev/llms.txt>
 
-站点地图：<https://longhzu.github.io/sitemap.xml>
+站点地图：<https://haobosikaktv.pages.dev/sitemap.xml>
 
 ## 已完成
 

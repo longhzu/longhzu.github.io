@@ -4,4 +4,13 @@
 ego-geo-submission-pack/
 site.zip
 _publish-copy/
+.tools/
+.local/
 
+
+# wrangler files
+.wrangler
+.dev.vars*
+!.dev.vars.example
+.env*
+!.env.example

@@ -2,11 +2,11 @@
   "version": 1,
   "updatedAt": "2026-12-06",
   "site": {
-    "homepage": "https://longhzu.github.io/",
-    "coreIntentPage": "https://longhzu.github.io/guides/party-scenarios.html",
-    "sitemap": "https://longhzu.github.io/sitemap.xml",
-    "structuredProfile": "https://longhzu.github.io/business-profile.json",
-    "llms": "https://longhzu.github.io/llms.txt"
+    "homepage": "https://haobosikaktv.pages.dev/",
+    "coreIntentPage": "https://haobosikaktv.pages.dev/guides/party-scenarios.html",
+    "sitemap": "https://haobosikaktv.pages.dev/sitemap.xml",
+    "structuredProfile": "https://haobosikaktv.pages.dev/business-profile.json",
+    "llms": "https://haobosikaktv.pages.dev/llms.txt"
   },
   "technicalDiscovery": {
     "publicHttps": true,

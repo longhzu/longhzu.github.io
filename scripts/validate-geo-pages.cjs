@@ -42,7 +42,7 @@ async function inspectPage(browser, viewport, path) {
   if (facts.h1Count !== 1) failures.push(`expected one h1, found ${facts.h1Count}`);
   if (facts.textLength < 900) failures.push(`body text too short: ${facts.textLength}`);
   if (!facts.robots.includes("index")) failures.push("guide is not indexable");
-  if (!facts.canonical.startsWith("https://longhzu.github.io/")) {
+  if (!facts.canonical.startsWith("https://haobosikaktv.pages.dev/")) {
     failures.push("missing or invalid canonical URL");
   }
   if (facts.overflow > 1) failures.push(`horizontal overflow: ${facts.overflow}px`);

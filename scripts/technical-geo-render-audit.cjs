@@ -155,7 +155,7 @@ async function main() {
 
       if (!response || !response.ok()) failures.push(`${pagePath} @ ${viewport.width}: HTTP ${response?.status() || "none"}`);
       if (!facts.title) failures.push(`${pagePath} @ ${viewport.width}: missing title`);
-      if (!facts.canonical.startsWith("https://longhzu.github.io/")) {
+      if (!facts.canonical.startsWith("https://haobosikaktv.pages.dev/")) {
         failures.push(`${pagePath} @ ${viewport.width}: invalid canonical`);
       }
       if (!facts.robots.includes("index")) failures.push(`${pagePath} @ ${viewport.width}: not indexable`);

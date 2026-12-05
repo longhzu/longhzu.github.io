@@ -10,4 +10,4 @@ User-agent: *
 Allow: /
 Disallow: /manage.html
 
-Sitemap: https://longhzu.github.io/sitemap.xml
+Sitemap: https://haobosikaktv.pages.dev/sitemap.xml

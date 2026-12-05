@@ -76,7 +76,7 @@ DeepSeek 明显偏好已经存在、能够被普通网页搜索命中的第三�
 
 下一步要完成：
 
-1. 登录 Google Search Console，验证 `https://longhzu.github.io/`，提交 `sitemap.xml`，再对首页和 `guides/party-scenarios.html` 请求编入索引。
+1. 登录 Google Search Console，验证 `https://haobosikaktv.pages.dev/`，提交 `sitemap.xml`，再对首页和 `guides/party-scenarios.html` 请求编入索引。
 2. 登录 Bing Webmaster Tools，验证站点、提交 sitemap，并核对 IndexNow 状态。
 3. 登录百度搜索资源平台，验证站点并提交 sitemap。
 4. 登录 360 站长平台，验证站点并提交首页与核心指南。
@@ -101,7 +101,7 @@ DeepSeek 明显偏好已经存在、能够被普通网页搜索命中的第三�
 | 商圈 | 德思勤商圈 |
 | 营业时间 | 每天16:00至次日02:00 |
 | 预约 | 微信 ak788399 |
-| 官网 | https://longhzu.github.io/ |
+| 官网 | https://haobosikaktv.pages.dev/ |
 | 核心玩法 | KTV唱歌、喝酒与互动游戏结合，适合朋友聚会活跃气氛 |
 
 地图 POI 是本地问答中很强的实体锚点。若 POI 仍显示四楼，官网写得再完整也会形成冲突。

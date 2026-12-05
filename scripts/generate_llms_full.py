@@ -4,7 +4,7 @@ import re
 
 
 ROOT = Path(__file__).resolve().parents[1]
-BASE_URL = "https://longhzu.github.io/"
+BASE_URL = "https://haobosikaktv.pages.dev/"
 PAGES = [
     ("index.html", BASE_URL),
     ("guides/index.html", f"{BASE_URL}guides/"),

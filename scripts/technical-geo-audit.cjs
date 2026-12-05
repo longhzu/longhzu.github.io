@@ -2,7 +2,7 @@ const fs = require("fs");
 const path = require("path");
 
 const root = path.resolve(__dirname, "..");
-const baseUrl = "https://longhzu.github.io/";
+const baseUrl = "https://haobosikaktv.pages.dev/";
 const businessId = `${baseUrl}#business`;
 const publicPages = [
   ["index.html", baseUrl],
@@ -255,7 +255,7 @@ for (const url of sitemapUrls) {
 }
 
 const robotsTxt = read("robots.txt");
-if (!/Sitemap:\s+https:\/\/longhzu\.github\.io\/sitemap\.xml/i.test(robotsTxt)) {
+if (!/Sitemap:\s+https:\/\/haobosikaktv\.pages\.dev\/sitemap\.xml/i.test(robotsTxt)) {
   errors.push("robots.txt: missing canonical sitemap declaration");
 }
 if (!/Disallow:\s+\/manage\.html/i.test(robotsTxt)) {

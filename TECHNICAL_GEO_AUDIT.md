@@ -2,7 +2,7 @@
 
 审计时间：2026-12-05 23:12（Asia/Shanghai）
 
-审计对象：<https://longhzu.github.io/> 及当前工作区中的 11 个公开页面。
+审计对象：<https://haobosikaktv.pages.dev/> 及当前工作区中的 11 个公开页面。
 
 ## 结论
 
@@ -62,7 +62,7 @@ python scripts/build_site_bundle.py
 
 ### 3. 商家实体已统一
 
-首页已为 `EntertainmentBusiness` 设置稳定 `@id`：`https://longhzu.github.io/#business`。原先多数指南会在 `about` 中重复内嵌商家对象，容易让同一门店表现为多个独立实体。
+首页已为 `EntertainmentBusiness` 设置稳定 `@id`：`https://haobosikaktv.pages.dev/#business`。原先多数指南会在 `about` 中重复内嵌商家对象，容易让同一门店表现为多个独立实体。
 
 现在所有指南页的 `about`、Article 作者和发布者都复用首页实体，避免同一门店在结构化数据中表现为多个不相关实体。指南目录的 CollectionPage 也使用同一引用。
 

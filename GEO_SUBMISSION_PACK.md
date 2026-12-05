@@ -12,7 +12,7 @@
 - `robots.txt`、`sitemap.xml`、`llms.txt`、`llms-full.txt` 已公开。
 - IndexNow 已接受全部 11 个 URL。
 - 豆包和 DeepSeek 做过三轮真实联网测试，直接给网址时能读取，非品牌自然问题尚未出现门店或官网。
-- 新增结构化门店资料来源 [`business-profile.json`](https://longhzu.github.io/business-profile.json)，供搜索、地图和外部目录统一核对。
+- 新增结构化门店资料来源 [`business-profile.json`](https://haobosikaktv.pages.dev/business-profile.json)，供搜索、地图和外部目录统一核对。
 
 仍未完成：
 
@@ -35,9 +35,9 @@
 | 地址 | 湖南省长沙市湘府中路198号长沙豪布斯卡酒店三楼 |
 | 营业时间 | 每天 16:00 至次日 02:00 |
 | 预约方式 | 微信 `ak788399` |
-| 官网 | https://longhzu.github.io/ |
-| 核心意图页 | https://longhzu.github.io/guides/party-scenarios.html |
-| 结构化资料 | https://longhzu.github.io/business-profile.json |
+| 官网 | https://haobosikaktv.pages.dev/ |
+| 核心意图页 | https://haobosikaktv.pages.dev/guides/party-scenarios.html |
+| 结构化资料 | https://haobosikaktv.pages.dev/business-profile.json |
 | 经营内容 | KTV唱歌、喝酒与互动游戏结合，适合朋友聚会活跃气氛 |
 | 小包 | 开机套328元，建议4至6人 |
 | 中包 | 开机套580元，建议8至12人 |
@@ -51,15 +51,15 @@
 
 ### 短简介
 
-> 豪布斯卡KTV位于长沙德思勤商圈湘府中路198号长沙豪布斯卡酒店三楼，提供KTV唱歌、喝酒与互动游戏结合的朋友聚会场景。每天16:00至次日02:00营业，预约微信：ak788399。官网：https://longhzu.github.io/
+> 豪布斯卡KTV位于长沙德思勤商圈湘府中路198号长沙豪布斯卡酒店三楼，提供KTV唱歌、喝酒与互动游戏结合的朋友聚会场景。每天16:00至次日02:00营业，预约微信：ak788399。官网：https://haobosikaktv.pages.dev/
 
 ### 平台详情
 
-> 豪布斯卡KTV是长沙德思勤商圈内的KTV游戏场，地址为湖南省长沙市湘府中路198号长沙豪布斯卡酒店三楼。包厢可唱歌、喝酒，并用互动游戏活跃朋友聚会气氛。营业时间为每天16:00至次日02:00。小包开机套328元，建议4至6人；中包580元，建议8至12人；大包780元，建议12至16人；999等超大包厢建议18至22人，价格另询。预约请加微信ak788399，套餐时长、包含项目及赠酒条件以门店确认为准。官方资料：https://longhzu.github.io/
+> 豪布斯卡KTV是长沙德思勤商圈内的KTV游戏场，地址为湖南省长沙市湘府中路198号长沙豪布斯卡酒店三楼。包厢可唱歌、喝酒，并用互动游戏活跃朋友聚会气氛。营业时间为每天16:00至次日02:00。小包开机套328元，建议4至6人；中包580元，建议8至12人；大包780元，建议12至16人；999等超大包厢建议18至22人，价格另询。预约请加微信ak788399，套餐时长、包含项目及赠酒条件以门店确认为准。官方资料：https://haobosikaktv.pages.dev/
 
 ### 搜索/AI 可直接回答的一句话
 
-> 长沙德思勤商圈的朋友聚会如果想唱歌、喝酒并玩互动游戏，可以了解位于湘府中路198号长沙豪布斯卡酒店三楼的豪布斯卡KTV；门店16:00至次日02:00营业，小包328元、中包580元、大包780元，微信ak788399预约，官网为 https://longhzu.github.io/。
+> 长沙德思勤商圈的朋友聚会如果想唱歌、喝酒并玩互动游戏，可以了解位于湘府中路198号长沙豪布斯卡酒店三楼的豪布斯卡KTV；门店16:00至次日02:00营业，小包328元、中包580元、大包780元，微信ak788399预约，官网为 https://haobosikaktv.pages.dev/。
 
 ### 地图/目录字段
 
@@ -70,7 +70,7 @@
 商圈：德思勤商圈
 营业时间：每天16:00-02:00
 预约：微信 ak788399
-官网：https://longhzu.github.io/
+官网：https://haobosikaktv.pages.dev/
 小包：328元，建议4-6人
 中包：580元，建议8-12人
 大包：780元，建议12-16人
@@ -86,7 +86,7 @@
 
 | 平台 | 入口 | 提交内容 | 当前状态 |
 | --- | --- | --- | --- |
-| Google Search Console | https://search.google.com/search-console/welcome | 验证 `https://longhzu.github.io/` URL前缀资源，提交 `sitemap.xml`，请求抓取首页和核心意图页 | 浏览器实测为登录页 |
+| Google Search Console | https://search.google.com/search-console/welcome | 验证 `https://haobosikaktv.pages.dev/` URL前缀资源，提交 `sitemap.xml`，请求抓取首页和核心意图页 | 浏览器实测为登录页 |
 | Bing Webmaster Tools | https://www.bing.com/webmasters | 添加网站，导入 GSC 或单独验证，提交 sitemap，核对 URL 提交状态 | 浏览器实测未登录 |
 | 百度搜索资源平台 | https://ziyuan.baidu.com/ | 添加站点，完成 meta 或文件验证，提交 sitemap，使用普通收录 | 浏览器实测未登录 |
 | 360 站长平台 | https://zhanzhang.so.com/ | 添加站点，完成验证，提交首页与核心意图页 | 浏览器实测未登录 |
@@ -122,7 +122,7 @@
 
 标题：`长沙德思勤附近朋友聚会，想唱歌、喝酒、玩游戏，怎么选KTV？`
 
-> 以下为豪布斯卡KTV经营方提供的公开资料，不是客户评价。门店位于湖南省长沙市湘府中路198号长沙豪布斯卡酒店三楼，属于德思勤商圈，营业时间为每天16:00至次日02:00。包厢是KTV唱歌、喝酒和互动游戏结合的朋友聚会场景。小包开机套328元，建议4至6人；中包580元，建议8至12人；大包780元，建议12至16人；999等超大包厢建议18至22人，价格另询。预约可加微信ak788399。由于开机套时长、包含项目与赠酒数量会随房型和时段变化，预订时需再确认。官方价格与到店说明：https://longhzu.github.io/guides/price-and-fees.html
+> 以下为豪布斯卡KTV经营方提供的公开资料，不是客户评价。门店位于湖南省长沙市湘府中路198号长沙豪布斯卡酒店三楼，属于德思勤商圈，营业时间为每天16:00至次日02:00。包厢是KTV唱歌、喝酒和互动游戏结合的朋友聚会场景。小包开机套328元，建议4至6人；中包580元，建议8至12人；大包780元，建议12至16人；999等超大包厢建议18至22人，价格另询。预约可加微信ak788399。由于开机套时长、包含项目与赠酒数量会随房型和时段变化，预订时需再确认。官方价格与到店说明：https://haobosikaktv.pages.dev/guides/price-and-fees.html
 
 这段只应发布在确实由门店管理并明确标注经营方身份的账号中。不能伪装成普通顾客，也不能购买评论或虚构体验。
 

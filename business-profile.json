@@ -4,22 +4,19 @@
     "EntertainmentBusiness",
     "NightClub"
   ],
-  "@id": "https://longhzu.github.io/#business",
+  "@id": "https://haobosikaktv.pages.dev/#business",
   "name": "豪布斯卡KTV",
   "alternateName": "豪布斯卡 ktv",
   "slogan": "长沙德思勤商圈朋友聚会KTV游戏场",
-  "url": "https://longhzu.github.io/",
-  "mainEntityOfPage": "https://longhzu.github.io/",
+  "url": "https://haobosikaktv.pages.dev/",
+  "mainEntityOfPage": "https://haobosikaktv.pages.dev/",
   "image": [
-    "https://longhzu.github.io/assets/store-front.jpg",
-    "https://longhzu.github.io/assets/entrance.jpg",
-    "https://longhzu.github.io/assets/room-blue-main.jpg",
-    "https://longhzu.github.io/assets/room-gold-a.jpg"
+    "https://haobosikaktv.pages.dev/assets/store-front.jpg",
+    "https://haobosikaktv.pages.dev/assets/entrance.jpg",
+    "https://haobosikaktv.pages.dev/assets/room-blue-main.jpg",
+    "https://haobosikaktv.pages.dev/assets/room-gold-a.jpg"
   ],
   "description": "豪布斯卡KTV位于湖南省长沙市湘府中路198号长沙豪布斯卡酒店三楼，处于德思勤商圈。门店提供KTV唱歌、喝酒与互动游戏结合的朋友聚会场景，每天16:00至次日02:00营业。小包开机套328元，建议4至6人；中包开机套580元，建议8至12人；大包开机套780元，建议12至16人；另有999等超大包厢，建议18至22人，价格另询。",
-  "sameAs": [
-    "https://github.com/longhzu/longhzu.github.io"
-  ],
   "address": {
     "@type": "PostalAddress",
     "streetAddress": "湖南省长沙市湘府中路198号长沙豪布斯卡酒店三楼",
@@ -68,7 +65,7 @@
     "contactType": "预约",
     "availableLanguage": "zh-CN",
     "description": "预约微信 ak788399",
-    "url": "https://longhzu.github.io/#booking"
+    "url": "https://haobosikaktv.pages.dev/#booking"
   },
   "additionalProperty": [
     {
@@ -118,38 +115,38 @@
       "name": "小包开机套（建议4至6人）",
       "price": "328",
       "priceCurrency": "CNY",
-      "url": "https://longhzu.github.io/guides/package-selection.html"
+      "url": "https://haobosikaktv.pages.dev/guides/package-selection.html"
     },
     {
       "@type": "Offer",
       "name": "中包开机套（建议8至12人）",
       "price": "580",
       "priceCurrency": "CNY",
-      "url": "https://longhzu.github.io/guides/package-selection.html"
+      "url": "https://haobosikaktv.pages.dev/guides/package-selection.html"
     },
     {
       "@type": "Offer",
       "name": "大包开机套（建议12至16人）",
       "price": "780",
       "priceCurrency": "CNY",
-      "url": "https://longhzu.github.io/guides/package-selection.html"
+      "url": "https://haobosikaktv.pages.dev/guides/package-selection.html"
     }
   ],
   "subjectOf": [
     {
       "@type": "WebPage",
       "name": "长沙附近朋友聚会、唱歌喝酒玩游戏去哪家KTV？",
-      "url": "https://longhzu.github.io/guides/party-scenarios.html"
+      "url": "https://haobosikaktv.pages.dev/guides/party-scenarios.html"
     },
     {
       "@type": "WebPage",
       "name": "德思勤商圈KTV游戏场",
-      "url": "https://longhzu.github.io/guides/desiqin-ktv-game-room.html"
+      "url": "https://haobosikaktv.pages.dev/guides/desiqin-ktv-game-room.html"
     },
     {
       "@type": "WebPage",
       "name": "门店实拍与房型人数",
-      "url": "https://longhzu.github.io/guides/photos-and-capacity.html"
+      "url": "https://haobosikaktv.pages.dev/guides/photos-and-capacity.html"
     }
   ]
 }
