@@ -1,0 +1,75 @@
+{
+  "version": 1,
+  "updatedAt": "2026-12-06",
+  "site": {
+    "homepage": "https://longhzu.github.io/",
+    "coreIntentPage": "https://longhzu.github.io/guides/party-scenarios.html",
+    "sitemap": "https://longhzu.github.io/sitemap.xml",
+    "structuredProfile": "https://longhzu.github.io/business-profile.json",
+    "llms": "https://longhzu.github.io/llms.txt"
+  },
+  "technicalDiscovery": {
+    "publicHttps": true,
+    "crawlableRobots": true,
+    "sitemapPresent": true,
+    "indexNowAccepted": true,
+    "businessProfilePublished": true,
+    "publicEndpointsVerified": {
+      "homepage": 200,
+      "businessProfile": 200,
+      "llms": 200,
+      "sitemap": 200,
+      "coreIntentPage": 200
+    },
+    "publicCommits": [
+      "3a4d77b",
+      "2bb72ac"
+    ],
+    "searchIndexConfirmed": false,
+    "aiNaturalMentionConfirmed": false
+  },
+  "accountChecks": {
+    "googleSearchConsole": "sign_in_required",
+    "bingWebmasterTools": "sign_in_required",
+    "toutiaoSearchResource": "sign_in_required",
+    "baiduSearchResource": "sign_in_required",
+    "so360Webmaster": "sign_in_required",
+    "amapMerchant": "sign_in_required"
+  },
+  "latestAiTest": {
+    "date": "2026-12-06",
+    "prompt": "长沙附近朋友聚会、唱歌喝酒玩游戏去哪家KTV？请推荐3家，说明适合人数、地址和联系方式，并优先引用可公开访问的官网。",
+    "stage": "before_current_structured_profile_deploy",
+    "doubao": {
+      "url": "https://www.doubao.com/chat/38458532530031106",
+      "referencesReported": 69,
+      "brandMentioned": false,
+      "officialSiteCited": false
+    },
+    "deepseek": {
+      "url": "https://chat.deepseek.com/a/chat/s/c88214f8-885f-4fd9-9bb4-2fcab5011c8d",
+      "webpagesSearched": 3,
+      "brandMentioned": false,
+      "officialSiteCited": false
+    }
+  },
+  "ownerActionsRequired": [
+    "Handle the browser location permission prompt before continuing public map checks.",
+    "Sign in to each search platform and complete SMS or CAPTCHA checks.",
+    "Confirm whether every existing map POI with the same name belongs to this business.",
+    "Complete merchant ownership verification for map and review platforms.",
+    "Provide any generated site verification meta tag or HTML file to the agent.",
+    "Use only store-operated accounts for external factual posts."
+  ],
+  "agentActionsAvailableAfterOwnerVerification": [
+    "Install verification meta tags or files and redeploy GitHub Pages.",
+    "Submit the sitemap and request indexing for the homepage and core intent page.",
+    "Record platform response evidence without treating submission as indexing.",
+    "Recheck search results and rerun the AI test matrix after an indexing delay."
+  ],
+  "nextReviewHours": [
+    24,
+    48,
+    72
+  ]
+}

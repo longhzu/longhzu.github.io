@@ -1,0 +1,89 @@
+{
+  "tested_at": "2026-12-06T00:51:22+08:00",
+  "site": "https://longhzu.github.io/",
+  "core_page": "https://longhzu.github.io/guides/party-scenarios.html",
+  "technical": {
+    "core_http_status": 200,
+    "robots_http_status": 200,
+    "sitemap_http_status": 200,
+    "sitemap_url_count": 11,
+    "core_meta_robots": "index,follow,max-image-preview:large,max-snippet:-1",
+    "core_canonical": "https://longhzu.github.io/guides/party-scenarios.html",
+    "crawler_head_status": {
+      "Bytespider": 200,
+      "DeepSeekBot": 200,
+      "Baiduspider": 200,
+      "Bingbot": 200,
+      "Googlebot": 200
+    },
+    "x_robots_tag": null
+  },
+  "search_engines": [
+    {
+      "engine": "Google",
+      "query": "site:longhzu.github.io",
+      "result": "The rendered result page said no matching content was found.",
+      "verdict": "no_index_evidence"
+    },
+    {
+      "engine": "Baidu",
+      "query": "site:longhzu.github.io",
+      "result": "Public request returned a security verification page.",
+      "verdict": "unverified"
+    },
+    {
+      "engine": "Bing",
+      "query": "site:longhzu.github.io",
+      "result": "HTML and RSS requests returned no item linked to the site; some queries returned unrelated results.",
+      "verdict": "unverified"
+    },
+    {
+      "engine": "Sogou",
+      "query": "site:longhzu.github.io",
+      "result": "Page explicitly said no content from longhzu.github.io was found.",
+      "verdict": "no_index_evidence"
+    },
+    {
+      "engine": "Toutiao Search",
+      "query": "site:longhzu.github.io",
+      "result": "Page explicitly said no related results were found.",
+      "verdict": "no_index_evidence"
+    },
+    {
+      "engine": "360 Search",
+      "query": "site:longhzu.github.io",
+      "result": "Page explicitly said no related results were found.",
+      "verdict": "no_index_evidence"
+    }
+  ],
+  "ai_sources_current_answer": {
+    "question": "长沙有没有能唱歌、喝酒、玩互动游戏的娱乐地方？",
+    "doubao": {
+      "reported_source_count": 17,
+      "locatable_source_count": 12,
+      "sources": {
+        "iesdouyin.com": 9,
+        "m.ctrip.com": 3
+      },
+      "site_cited": false
+    },
+    "deepseek": {
+      "reported_source_count": 8,
+      "sources": {
+        "zhihu.com": 3,
+        "hk.trip.com": 2,
+        "android.icswb.com": 1,
+        "m.cnpp100.com": 1,
+        "www.yupao.com": 1
+      },
+      "site_cited": false
+    }
+  },
+  "conclusion": "The site is crawlable and directly readable when supplied, but there is no evidence yet of mainstream search indexing or natural AI retrieval.",
+  "next_priority": [
+    "Verify ownership and submit the sitemap in Google Search Console, Bing Webmaster Tools, Baidu, 360, and Toutiao webmaster platforms.",
+    "Claim and correct real map and merchant POIs with consistent name, third-floor address, hours, website, and WeChat.",
+    "Build real public citations in source types the AI systems already retrieve, especially map, Trip.com, Zhihu, and Douyin POI pages.",
+    "Retest at T+24, T+48, and T+72 hours; count only natural mention plus correct website citation as success."
+  ]
+}
