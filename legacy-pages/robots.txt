@@ -1,0 +1,4 @@
+User-agent: *
+Disallow: /
+
+Sitemap: https://haobosikaktv.pages.dev/sitemap.xml

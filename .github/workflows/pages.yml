@@ -27,11 +27,10 @@ jobs:
           node scripts/check-content-keys.cjs
           node scripts/technical-geo-audit.cjs
 
-      - name: Build and assemble public site
+      - name: Assemble legacy redirect
         run: |
-          python3 scripts/build_site_bundle.py
           mkdir -p _site
-          unzip -q site.zip -d _site
+          cp -R legacy-pages/. _site/
 
       - name: Configure Pages
         uses: actions/configure-pages@v5
