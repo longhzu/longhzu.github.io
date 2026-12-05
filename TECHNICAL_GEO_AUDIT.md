@@ -29,7 +29,7 @@
 | 照片体积 | 六张门店照片约 114–196 KB，体积已适合公开页面 |
 | 移动端与桌面端 | 66 次源文件渲染检查无水平溢出、控制台错误或资源加载失败 |
 | 关键交互 | 房型切换会更新预约话术；微信与预约内容复制入口可用 |
-| 内容配置 | 233 个引用、256 个配置字段，缺失 0 |
+| 内容配置 | 234 个引用、257 个配置字段，缺失 0 |
 | 文章结构化数据 | 9 个 Article 均有正式 URL、页面主体、发布时间、更新时间、作者与发布者引用 |
 | 指南层级关系 | 9 篇指南的可见面包屑均对应 `BreadcrumbList`；Article 通过 `isPartOf` 归入指南 CollectionPage，CollectionPage 通过 `hasPart` 列出全部 9 篇 |
 | 分享元数据 | 11 个公开页面均有完整的 Open Graph 与 Twitter 卡片字段 |
@@ -41,13 +41,13 @@
 
 ### 1. 部署包已重新生成
 
-原 `.github/workflows/pages.yml` 解码并部署仓库中已有的 `site.bundle.b64`，没有在 CI 中从当前源码重新构建，也没有在部署前检查内容、链接或 JSON-LD。本次已改为先运行内容键与技术 GEO 检查，再运行 `scripts/build_site_bundle.py` 生成部署包。
+`.github/workflows/pages.yml` 已加入内容键、SEO、技术 GEO 和生成文件幂等检查，并继续负责旧 GitHub 域名迁移页。它不会持有 Cloudflare 凭据，也不会自动上传 Cloudflare Pages；正式站由本地重新构建 `site.zip` 后通过 Cloudflare Pages 管理界面上传。
 
 本次审计中：
 
 - 已从最终源码重新生成 `site.zip` 和 `site.bundle.b64`。
-- GitHub Actions 会在后续提交时再次从源码构建，避免仓库内预构建副本与内容修改脱节。
-- 最新版已经通过 Cloudflare Pages 正式发布。公网复核脚本检查 11 个页面和 6 个抓取或机器可读资源，全部返回 HTTP 200，错误为 0。
+- GitHub Actions 会在后续提交时校验源码、生成文件和 SEO/GEO 审计结果。
+- 最终版已经通过 Cloudflare Pages 正式发布。公网复核脚本检查 11/11 页面和 9/9 发现文件，均与源码一致，元数据差异与错误均为 0。
 
 如果之后继续修改内容并通过本地文件上传、离线压缩包或其他方式发布，发布前可重新运行：
 

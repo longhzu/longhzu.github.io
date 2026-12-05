@@ -30,7 +30,7 @@
 
 ## 当前状态
 
-正式站点已迁移到 `https://haobosikaktv.pages.dev/`，首页、指南目录和 9 个指南页共 11 个公开 URL，均允许搜索抓取；内容设置页保留 `noindex`。2026-12-06 最新版已在 Cloudflare Pages 发布，11 个页面和 6 个抓取或机器可读资源完成公网复核，错误为 0；9 篇指南均有面包屑和 CollectionPage 层级，公开内容没有旧域名。IndexNow 已再次接受 11 个网址。旧 GitHub Pages 地址已改为跳转正式官网，GitHub 仓库继续作为公开源码来源。最新不提供网址的豆包和 DeepSeek 自然搜索仍未主动推荐“豪布斯卡KTV”或新域名；这个结果说明搜索索引和门店实体关联仍需等待平台与真实商户资料进展，不能写成已经收录。账号和地图阻塞见 `GEO_EXECUTION_STATUS.md`、`INDEXING_CONSOLE_STATUS.md` 和 `MAPS_EXECUTION_STATUS.md`。
+正式站点已迁移到 `https://haobosikaktv.pages.dev/`，首页、指南目录和 9 个指南页共 11 个公开 URL，均允许搜索抓取；内容设置页保留 `noindex`。2026-12-06 最终版已在 Cloudflare Pages 发布，11/11 页面与 9/9 发现文件完成公网源码一致性复核，0 个元数据差异、0 个错误；9 篇指南均有面包屑和 CollectionPage 层级，公开内容没有旧域名。IndexNow 已再次接受 11 个 canonical URL。旧 GitHub Pages 地址已改为跳转正式官网，GitHub 仓库继续作为公开源码来源。最终 6 次不提供网址的豆包和 DeepSeek 自然搜索仍未主动推荐“豪布斯卡KTV”或新域名；这个结果说明搜索索引和门店实体关联仍需等待平台收录与真实商户资料进展，不能写成已经收录。账号和地图阻塞见 `GEO_EXECUTION_STATUS.md`、`INDEXING_CONSOLE_STATUS.md` 和 `MAPS_EXECUTION_STATUS.md`。
 
 门店楼层和入口已有实拍佐证，房型人数、赠酒品牌与酒水价目也已补充：小包建议4–6人、中包8–12人、大包12–16人、999等超大包厢18–22人；雪花清爽和雪花冰八可联系订房经理咨询赠送。开机套时长、包含项目、实际赠送件数、适用房型和加时规则仍需向门店确认，页面不得补写。逐项核对与补资料模板见 `STORE_INPUT_CHECKLIST.md`。
 
@@ -48,6 +48,9 @@
 - `assets/`：真实门头、入口和包厢照片；公开入口图未保留旧预约电话区域。
 - `GEO_PLAN.md`：90 天 GEO 执行和 AI 测试方案。
 - `GEO_EXECUTION_STATUS.md`：网页、公网发布、外部来源和 AI 测试的实际完成状态。
+- `SEO_TECHNICAL_AUDIT.md`：技术 SEO、抓取、重定向、IndexNow 和最终线上验收。
+- `SEO_METADATA_AUDIT.md`：标题、描述、canonical、社交卡片和结构化数据审计。
+- `SEO_INDEX_STATUS.md`：站长平台状态、搜索索引边界和后续复测时间表。
 - `CITATION_STRATEGY.md`：基于豆包和 DeepSeek 实际引用来源设计的收录、地图实体和外部引用方案。
 - `ego-geo-indexability-audit/INDEXABILITY_AUDIT.md`：Google、百度、Bing、搜狗、头条和360的索引检查及爬虫体检。
 - `AI_FIRST_ROUND_RESULTS.md`：保留首轮历史回答、DeepSeek 登录阻断、时间与截图记录。
@@ -56,6 +59,7 @@
 - `AI_FOURTH_ROUND_RESULTS.md`：结构化资料公网发布前的单题对照、成功部署、IndexNow 重提与复测口径。
 - `AI_FIFTH_ROUND_RESULTS.md`：迁移到 `haobosikaktv.pages.dev` 后的公网复核、自然搜索和指定 URL 读取结果。
 - `AI_SIXTH_ROUND_RESULTS.md`：最新结构化页面发布后的豆包和 DeepSeek 非品牌自然搜索复测。
+- `AI_SEVENTH_ROUND_RESULTS.md`：最终生产版上线后的 3 题 × 2 平台非品牌测试与索引边界。
 - `MAPS_EXECUTION_STATUS.md`：高德、腾讯、360 和百度地图真实检索、旧实体与账号阻塞。
 - `INDEXING_CONSOLE_STATUS.md`：搜索站长平台登录状态、IndexNow 提交和公开站内搜索结果。
 - `STORE_INPUT_CHECKLIST.md`：门店资料已使用项、仍缺失项和补资料模板。

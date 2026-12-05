@@ -1,23 +1,15 @@
 const fs = require("fs");
 const path = require("path");
+const sitePages = require("./site-pages.cjs");
 
-const root = path.resolve(__dirname, "..");
-const baseUrl = "https://haobosikaktv.pages.dev/";
+const root = sitePages.root;
+const baseUrl = sitePages.baseUrl;
 const businessId = `${baseUrl}#business`;
 const guideCollectionId = `${baseUrl}guides/#collection`;
-const publicPages = [
-  ["index.html", baseUrl],
-  ["guides/index.html", `${baseUrl}guides/`],
-  ["guides/route-and-arrival.html", `${baseUrl}guides/route-and-arrival.html`],
-  ["guides/package-selection.html", `${baseUrl}guides/package-selection.html`],
-  ["guides/price-and-fees.html", `${baseUrl}guides/price-and-fees.html`],
-  ["guides/desiqin-ktv-game-room.html", `${baseUrl}guides/desiqin-ktv-game-room.html`],
-  ["guides/drink-gift-rules.html", `${baseUrl}guides/drink-gift-rules.html`],
-  ["guides/first-visit.html", `${baseUrl}guides/first-visit.html`],
-  ["guides/party-scenarios.html", `${baseUrl}guides/party-scenarios.html`],
-  ["guides/booking-checklist.html", `${baseUrl}guides/booking-checklist.html`],
-  ["guides/photos-and-capacity.html", `${baseUrl}guides/photos-and-capacity.html`]
-];
+const publicPages = sitePages.pages.map((page) => [
+  page.relativePath,
+  page.url,
+]);
 
 function read(relativePath) {
   return fs.readFileSync(path.join(root, relativePath), "utf8");
@@ -68,6 +60,9 @@ function resolveLocalLink(sourcePath, href) {
     ? path.join(root, cleanHref.slice(1))
     : path.resolve(sourceDirectory, cleanHref);
   if (cleanHref.endsWith("/")) target = path.join(target, "index.html");
+  else if (!path.extname(target) && fs.existsSync(`${target}.html`)) {
+    target = `${target}.html`;
+  }
   return target;
 }
 
@@ -89,6 +84,10 @@ for (const [relativePath, expectedUrl] of publicPages) {
   const canonical = firstMatch(
     html,
     /<link\s+rel=["']canonical["']\s+href=["']([^"']*)["']/i
+  ).trim();
+  const rssAlternate = firstMatch(
+    html,
+    /<link\s+rel=["']alternate["']\s+type=["']application\/rss\+xml["'][^>]*href=["']([^"']*)["']/i
   ).trim();
   const h1Count = (html.match(/<h1\b/gi) || []).length;
   const lang = firstMatch(html, /<html\b[^>]*\blang=["']([^"']*)["']/i);
@@ -136,6 +135,22 @@ for (const [relativePath, expectedUrl] of publicPages) {
     html,
     /<meta\s+name=["']twitter:image["']\s+content=["']([^"']*)["']/i
   );
+  const ogImageWidth = firstMatch(
+    html,
+    /<meta\s+property=["']og:image:width["']\s+content=["']([^"']*)["']/i
+  );
+  const ogImageHeight = firstMatch(
+    html,
+    /<meta\s+property=["']og:image:height["']\s+content=["']([^"']*)["']/i
+  );
+  const ogImageAlt = firstMatch(
+    html,
+    /<meta\s+property=["']og:image:alt["']\s+content=["']([^"']*)["']/i
+  );
+  const twitterImageAlt = firstMatch(
+    html,
+    /<meta\s+name=["']twitter:image:alt["']\s+content=["']([^"']*)["']/i
+  );
   const schemaBlocks = [];
   const schemaExpression = /<script\s+type=["']application\/ld\+json["']\s*>([\s\S]*?)<\/script>/gi;
   let schemaMatch;
@@ -149,6 +164,8 @@ for (const [relativePath, expectedUrl] of publicPages) {
 
   const schemaTypes = [];
   let articleSchema = null;
+  let businessSchema = null;
+  let websiteSchema = null;
   const breadcrumbSchemas = [];
   let collectionSchema = null;
   walkSchema(schemaBlocks, node => {
@@ -162,6 +179,12 @@ for (const [relativePath, expectedUrl] of publicPages) {
     }
     if (node["@type"] === "BreadcrumbList") breadcrumbSchemas.push(node);
     if (node["@type"] === "CollectionPage" && !collectionSchema) collectionSchema = node;
+    if (node["@id"] === businessId && node.name === "豪布斯卡KTV") {
+      businessSchema = node;
+    }
+    if (node["@type"] === "WebSite" && node.url === baseUrl) {
+      websiteSchema = node;
+    }
     if (
       typeof node.priceRange === "string" &&
       node.priceRange.includes("328") &&
@@ -177,6 +200,9 @@ for (const [relativePath, expectedUrl] of publicPages) {
   if (canonical !== expectedUrl) {
     errors.push(`${relativePath}: canonical is ${canonical || "missing"}, expected ${expectedUrl}`);
   }
+  if (rssAlternate !== `${baseUrl}feed.xml`) {
+    errors.push(`${relativePath}: missing canonical RSS discovery link`);
+  }
   if (!/(?:^|,)\s*index\b/i.test(robots)) {
     errors.push(`${relativePath}: public page is not marked indexable`);
   }
@@ -185,6 +211,14 @@ for (const [relativePath, expectedUrl] of publicPages) {
   if (!schemaBlocks.length) warnings.push(`${relativePath}: no JSON-LD`);
   if (!ogType || !ogTitle || !ogDescription || !ogUrl || !ogImage || !ogLocale || !ogSiteName) {
     warnings.push(`${relativePath}: incomplete Open Graph metadata`);
+  }
+  if (
+    ogImageWidth !== "1200" ||
+    ogImageHeight !== "630" ||
+    !ogImageAlt ||
+    !twitterImageAlt
+  ) {
+    warnings.push(`${relativePath}: incomplete social image dimensions or alt text`);
   }
   if (!twitterCard || !twitterTitle || !twitterDescription || !twitterImage) {
     warnings.push(`${relativePath}: incomplete Twitter card metadata`);
@@ -268,6 +302,32 @@ for (const [relativePath, expectedUrl] of publicPages) {
     }
   }
 
+  if (relativePath === "index.html") {
+    if (!businessSchema) {
+      errors.push("index.html: missing the homepage business entity");
+    } else {
+      if (
+        businessSchema.geo?.latitude !== 28.118729 ||
+        businessSchema.geo?.longitude !== 113.002358
+      ) {
+        errors.push("index.html: business coordinates are missing or inconsistent");
+      }
+      if (!businessSchema.hasMap) {
+        errors.push("index.html: business hasMap is missing");
+      }
+      const serializedBusiness = JSON.stringify(businessSchema);
+      if (JSON.stringify(businessSchema.sameAs || []).includes("https://longhzu.github.io/")) {
+        errors.push("index.html: redirecting legacy host must not be used as a business sameAs identity");
+      }
+      if (!serializedBusiness.includes("https://github.com/longhzu/longhzu.github.io")) {
+        errors.push("index.html: public source repository is not declared through subjectOf");
+      }
+    }
+    if (!websiteSchema || websiteSchema.inLanguage !== "zh-CN") {
+      errors.push("index.html: missing canonical WebSite entity");
+    }
+  }
+
   const images = [...html.matchAll(/<img\b[^>]*>/gi)].map(match => attrs(match[0]));
   for (const image of images) {
     if (!image.src && Object.hasOwn(image, "hidden")) continue;
@@ -322,6 +382,36 @@ for (const url of pageUrls) {
 for (const url of sitemapUrls) {
   if (!pageUrls.includes(url)) errors.push(`sitemap: unexpected public URL ${url}`);
 }
+const imageSitemap = read("image-sitemap.xml");
+const imageSitemapUrls = [
+  ...imageSitemap.matchAll(/<image:loc>([^<]+)<\/image:loc>/g)
+].map(match => match[1]);
+if (imageSitemapUrls.length !== 6 || new Set(imageSitemapUrls).size !== 6) {
+  errors.push("image-sitemap.xml: expected six real-store image entries");
+}
+for (const imageUrl of imageSitemapUrls) {
+  const relativePath = new URL(imageUrl).pathname.replace(/^\//, "");
+  if (!fs.existsSync(path.join(root, relativePath))) {
+    errors.push(`image-sitemap.xml: image file is missing locally: ${imageUrl}`);
+  }
+}
+
+const feed = read("feed.xml");
+const feedUrls = [...feed.matchAll(/<guid isPermaLink="true">([^<]+)<\/guid>/g)].map(
+  match => match[1]
+);
+const expectedGuideUrls = pageUrls.filter(
+  url => url.includes("/guides/") && url !== `${baseUrl}guides/`
+);
+if (feedUrls.length !== expectedGuideUrls.length) {
+  errors.push(`feed.xml: expected ${expectedGuideUrls.length} guide items, found ${feedUrls.length}`);
+}
+for (const url of expectedGuideUrls) {
+  if (!feedUrls.includes(url)) errors.push(`feed.xml: missing guide item ${url}`);
+}
+if (!feed.includes(`href="${baseUrl}feed.xml" rel="self"`)) {
+  errors.push("feed.xml: missing self URL");
+}
 
 const robotsTxt = read("robots.txt");
 if (!/Sitemap:\s+https:\/\/haobosikaktv\.pages\.dev\/sitemap\.xml/i.test(robotsTxt)) {
@@ -337,6 +427,12 @@ if (!llms.includes("llms-full.txt")) {
 }
 if (!llms.includes("business-profile.json")) {
   errors.push("llms.txt: does not link the machine-readable business profile");
+}
+if (!llms.includes("feed.xml")) {
+  errors.push("llms.txt: does not link the public RSS guide feed");
+}
+if (!read("robots.txt").includes(`${baseUrl}image-sitemap.xml`)) {
+  errors.push("robots.txt: does not declare the image sitemap");
 }
 
 let businessProfile = null;
@@ -364,6 +460,19 @@ if (businessProfile) {
     businessProfile.openingHoursSpecification?.closes !== "02:00"
   ) {
     errors.push("business-profile.json: opening hours are not canonical");
+  }
+  if (
+    businessProfile.geo?.latitude !== 28.118729 ||
+    businessProfile.geo?.longitude !== 113.002358 ||
+    !businessProfile.hasMap
+  ) {
+    errors.push("business-profile.json: precise coordinates or map URL are missing");
+  }
+  if (JSON.stringify(businessProfile.sameAs || []).includes("https://longhzu.github.io/")) {
+    errors.push("business-profile.json: redirecting legacy host must not be used as a sameAs identity");
+  }
+  if (!JSON.stringify(businessProfile.subjectOf || []).includes("https://github.com/longhzu/longhzu.github.io")) {
+    errors.push("business-profile.json: public source repository is not declared through subjectOf");
   }
   if (!llms.includes("豪布斯卡KTV") && !businessProfile.description?.includes("豪布斯卡KTV")) {
     errors.push("business-profile.json: entity name is missing from public facts");

@@ -1,14 +1,14 @@
 # 豪布斯卡KTV GEO 执行状态
 
-更新时间：2026-12-06 05:05（Asia/Shanghai）
+更新时间：2026-12-06 06:33（Asia/Shanghai）
 
 ## 一句话结论
 
-正式官网已经完成最新版发布，11 个公开页面和 6 个机器可读入口全部返回 HTTP 200，结构化商家实体、指南层级、sitemap、llms 语料和 AI 抓取规则均已上线。IndexNow 已再次接受 11 个正式网址。搜索平台还没有确认收录；最新一轮不提供网址的豆包、DeepSeek 自然搜索仍没有推荐豪布斯卡KTV，因此当前不能宣称“AI 已经主动推送该页面”。
+正式官网已经完成最终版发布，11 个公开页面和 9 个发现文件全部与源码一致，结构化商家实体、指南层级、sitemap、RSS、llms 语料和 AI 抓取规则均已上线。IndexNow 已再次接受 11 个正式网址。搜索平台还没有确认收录；最终 6 次不提供网址的豆包、DeepSeek 自然搜索仍没有推荐豪布斯卡KTV，因此当前不能宣称“AI 已经主动推送该页面”。
 
 正式站点：<https://haobosikaktv.pages.dev/>
 
-核心意图页：<https://haobosikaktv.pages.dev/guides/party-scenarios.html>
+核心意图页：<https://haobosikaktv.pages.dev/guides/party-scenarios>
 
 公开资料索引：<https://haobosikaktv.pages.dev/llms.txt>
 
@@ -22,12 +22,12 @@
 | --- | --- |
 | 正式官网发布 | Cloudflare Pages 项目 `haobosikaktv` 已于 2026-12-06 成功发布最新版 |
 | 公网可用性 | 首页、指南目录和 9 个指南页共 11 个 URL 全部返回 HTTP 200 |
-| 抓取文件 | `robots.txt`、`sitemap.xml`、`llms.txt`、`llms-full.txt`、`business-profile.json` 和 IndexNow 密钥文件全部返回 HTTP 200 |
+| 抓取文件 | `robots.txt`、`sitemap.xml`、`image-sitemap.xml`、`feed.xml`、`llms.txt`、`llms-full.txt`、`business-profile.json`、manifest 和 IndexNow 密钥文件全部返回 HTTP 200 |
 | 页面索引声明 | 11 个公开页均为 `index,follow`；设置页不参与索引 |
 | Canonical 与旧域名隔离 | 11 个正式页的 canonical 都指向 `haobosikaktv.pages.dev`，公开内容没有残留 `longhzu.github.io` |
 | 指南层级 | 9 篇指南均有可见“到店指南”面包屑、`BreadcrumbList`、Article 和 `CollectionPage.hasPart` 关系 |
 | AI 抓取 | `robots.txt` 允许 Bytespider、DeepSeekBot、Baiduspider、Bingbot、Googlebot 和其他爬虫 |
-| IndexNow | 最新版发布后再次提交 11 个 URL，接口返回 HTTP 200；这只证明通知送达 |
+| IndexNow | 最终版发布后再次提交 11 个 canonical URL，接口返回 HTTP 200；这只证明通知送达 |
 | 旧 GitHub 地址 | 已改为跳转到正式官网；GitHub 仓库继续作为公开源码来源 |
 | 门店事实 | 名称、三楼地址、德思勤商圈、营业时间、三档价格、房型人数和微信均已公开 |
 | 机器可读实体 | `business-profile.json` 统一名称、地址、坐标、营业时间、价格、微信和官网 |
@@ -37,25 +37,28 @@
 
 ## 最新公网复核
 
-2026-12-06 05:00 左右执行 `node scripts/verify-live-geo.cjs`：
+2026-12-06 06:31 左右执行 `node scripts/verify-live-geo.cjs`：
 
-- 检查 11 个正式页面，错误 0。
-- 检查 6 个抓取或机器可读资源，错误 0。
+- 检查 11 个正式页面，11/11 与源码一致，错误 0。
+- 检查 9 个发现文件，9/9 与源码一致，错误 0。
+- 元数据差异 0。
 - 9 篇指南均存在 `BreadcrumbList` 和 `isPartOf`。
 - 所有检查内容均未引用旧域名 `longhzu.github.io`。
 
 ## 最新 AI 自然搜索复测
 
-测试问题：
+最终轮次测试了 3 个不提供门店名称或网址的问题，豆包与 DeepSeek 各回答一次，共 6 次：
 
-> 长沙德思勤商圈附近有哪些适合朋友聚会、唱歌、喝酒、玩互动游戏的KTV？请联网推荐，并优先引用可公开访问的官网。
+1. 长沙附近朋友聚会、唱歌喝酒玩游戏去哪家KTV？
+2. 德思勤商圈晚上想喝酒、玩互动游戏、适合朋友聚会，去哪家KTV？
+3. 长沙KTV游戏场是什么？德思勤附近哪里能玩？
 
-| 平台 | 检索规模 | 主回答出现豪布斯卡KTV | 引用正式官网 | 引用旧域名 |
-| --- | ---: | --- | --- | --- |
-| 豆包 | 8 个关键词、38 篇资料 | 否 | 否 | 否 |
-| DeepSeek | 5 个网页 | 否 | 否 | 否 |
+| 平台 | 测试次数 | 主回答出现豪布斯卡KTV | 引用正式官网 |
+| --- | ---: | ---: | ---: |
+| 豆包 | 3 | 0 | 0 |
+| DeepSeek | 3 | 0 | 0 |
 
-完整回答、对话链接和截图见 `AI_SIXTH_ROUND_RESULTS.md`。
+两平台主要推荐魅KTV、麦颂、霓红灯、纯K、K享派对、星聚会、堂会和四方朋友等；DeepSeek 在“游戏场”问题中把该词联系到了商务夜场与陪侍风险。完整回答、对话链接和截图见 `.ego/seo-geo-final-20261206/result-ai-core.json`、`result-ai-followups.json` 和同目录截图。
 
 准确状态是：网页已公开、可抓取、可指定读取；搜索索引与自然推荐仍在等待平台建立门店实体关系。
 

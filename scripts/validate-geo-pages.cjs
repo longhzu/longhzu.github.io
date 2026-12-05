@@ -3,15 +3,15 @@ const { chromium } = require("C:/Users/Administrator/node_modules/playwright");
 const origin = "http://127.0.0.1:4173";
 const guidePaths = [
   "/guides/",
-  "/guides/route-and-arrival.html",
-  "/guides/package-selection.html",
-  "/guides/price-and-fees.html",
-  "/guides/desiqin-ktv-game-room.html",
-  "/guides/drink-gift-rules.html",
-  "/guides/first-visit.html",
-  "/guides/party-scenarios.html",
-  "/guides/booking-checklist.html",
-  "/guides/photos-and-capacity.html"
+  "/guides/route-and-arrival",
+  "/guides/package-selection",
+  "/guides/price-and-fees",
+  "/guides/desiqin-ktv-game-room",
+  "/guides/drink-gift-rules",
+  "/guides/first-visit",
+  "/guides/party-scenarios",
+  "/guides/booking-checklist",
+  "/guides/photos-and-capacity"
 ];
 
 async function inspectPage(browser, viewport, path) {
@@ -58,7 +58,7 @@ async function verifyInteractions(browser) {
   const page = await context.newPage();
   const failures = [];
 
-  await page.goto(`${origin}/index.html`, { waitUntil: "networkidle" });
+  await page.goto(`${origin}/`, { waitUntil: "networkidle" });
   await page.locator('[data-room="medium"]').click();
   if ((await page.locator("#room-name").innerText()) !== "中包开机套") {
     failures.push("homepage room selection did not update");
@@ -67,7 +67,7 @@ async function verifyInteractions(browser) {
     failures.push("homepage booking message did not track medium-room price");
   }
 
-  await page.goto(`${origin}/guides/booking-checklist.html`, { waitUntil: "networkidle" });
+  await page.goto(`${origin}/guides/booking-checklist`, { waitUntil: "networkidle" });
   await page.locator("[data-guide-copy-wechat]").click();
   await page.waitForFunction(() => document.querySelector(".guide-copy-status")?.textContent.includes("已复制"));
   if ((await page.locator(".guide-copy-status").innerText()) !== "微信号已复制。") {

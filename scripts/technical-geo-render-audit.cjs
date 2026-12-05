@@ -1,22 +1,11 @@
 const fs = require("fs");
 const http = require("http");
 const path = require("path");
+const sitePages = require("./site-pages.cjs");
 const { chromium } = require("C:/Users/Administrator/node_modules/playwright");
 
-const root = path.resolve(__dirname, "..");
-const pages = [
-  "/",
-  "/guides/",
-  "/guides/route-and-arrival.html",
-  "/guides/package-selection.html",
-  "/guides/price-and-fees.html",
-  "/guides/desiqin-ktv-game-room.html",
-  "/guides/drink-gift-rules.html",
-  "/guides/first-visit.html",
-  "/guides/party-scenarios.html",
-  "/guides/booking-checklist.html",
-  "/guides/photos-and-capacity.html"
-];
+const root = sitePages.root;
+const pages = sitePages.pages.map((page) => new URL(page.url).pathname);
 const viewports = [
   { width: 1920, height: 1080 },
   { width: 1440, height: 1000 },
@@ -36,13 +25,31 @@ const mimeTypes = {
   ".webmanifest": "application/manifest+json",
   ".xml": "application/xml"
 };
+let activeBrowser = null;
+let activeServer = null;
+
+async function cleanup() {
+  if (activeBrowser) {
+    try {
+      await activeBrowser.close();
+    } catch {}
+    activeBrowser = null;
+  }
+  if (activeServer?.listening) {
+    await new Promise((resolve) => activeServer.close(resolve));
+  }
+  activeServer = null;
+}
 
 function createServer() {
   return http.createServer((request, response) => {
     const pathname = decodeURIComponent(new URL(request.url, "http://localhost").pathname);
     let relativePath = pathname.replace(/^\/+/, "");
     if (!relativePath || pathname.endsWith("/")) relativePath = path.join(relativePath, "index.html");
-    const target = path.resolve(root, relativePath);
+    let target = path.resolve(root, relativePath);
+    if (!path.extname(target) && !fs.existsSync(target) && fs.existsSync(`${target}.html`)) {
+      target = `${target}.html`;
+    }
     if (!target.startsWith(`${root}${path.sep}`) && target !== root) {
       response.writeHead(403);
       response.end("Forbidden");
@@ -70,12 +77,14 @@ async function main() {
     ? viewports.filter(viewport => viewport.width === requestedWidth)
     : viewports;
   const server = createServer();
+  activeServer = server;
   await new Promise((resolve, reject) => {
     server.once("error", reject);
     server.listen(0, "127.0.0.1", resolve);
   });
   const origin = `http://127.0.0.1:${server.address().port}`;
   const browser = await chromium.launch({ headless: true });
+  activeBrowser = browser;
   const failures = [];
   const results = [];
 
@@ -188,7 +197,7 @@ async function main() {
   if (!(await interactionPage.locator("#booking-message").innerText()).includes("580元")) {
     failures.push("interactions: booking message did not use the selected medium-room price");
   }
-  await interactionPage.goto(`${origin}/guides/booking-checklist.html`, { waitUntil: "networkidle" });
+  await interactionPage.goto(`${origin}/guides/booking-checklist`, { waitUntil: "networkidle" });
   await interactionPage.locator("[data-guide-copy-wechat]").click();
   await interactionPage.waitForFunction(
     () => document.querySelector(".guide-copy-status")?.textContent.includes("已复制")
@@ -196,7 +205,9 @@ async function main() {
   await interactionContext.close();
 
   await browser.close();
+  activeBrowser = null;
   await new Promise(resolve => server.close(resolve));
+  activeServer = null;
 
   const smallestText = Math.min(...results.map(result => result.facts.textLength));
   if (failures.length) {
@@ -208,6 +219,8 @@ async function main() {
 }
 
 main().catch(error => {
-  console.error(error);
-  process.exitCode = 1;
+  return cleanup().then(() => {
+    console.error(error);
+    process.exitCode = 1;
+  });
 });

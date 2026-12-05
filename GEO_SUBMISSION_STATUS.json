@@ -1,9 +1,9 @@
 {
   "version": 1,
-  "updatedAt": "2026-12-06T05:05:00+08:00",
+  "updatedAt": "2026-12-06T06:33:18+08:00",
   "site": {
     "homepage": "https://haobosikaktv.pages.dev/",
-    "coreIntentPage": "https://haobosikaktv.pages.dev/guides/party-scenarios.html",
+    "coreIntentPage": "https://haobosikaktv.pages.dev/guides/party-scenarios",
     "sitemap": "https://haobosikaktv.pages.dev/sitemap.xml",
     "structuredProfile": "https://haobosikaktv.pages.dev/business-profile.json",
     "llms": "https://haobosikaktv.pages.dev/llms.txt"
@@ -14,17 +14,18 @@
     "sitemapPresent": true,
     "indexNowAccepted": true,
     "lastIndexNowSubmission": {
-      "checkedAt": "2026-12-06T05:00:00+08:00",
+      "checkedAt": "2026-12-05T22:33:13Z",
       "httpStatus": 200,
       "submittedUrlCount": 11
     },
     "businessProfilePublished": true,
     "cloudflarePagesProductionDeploymentConfirmed": true,
     "liveVerification": {
-      "checkedAt": "2026-12-06T05:00:00+08:00",
+      "checkedAt": "2026-12-05T22:31:27Z",
       "pagesChecked": 11,
-      "resourcesChecked": 6,
+      "resourcesChecked": 9,
       "errors": 0,
+      "metadataMismatches": 0,
       "guideBreadcrumbCoverage": "9/9",
       "oldDomainReferencesInLiveSite": 0
     },
@@ -38,8 +39,11 @@
       "llms": 200,
       "llmsFull": 200,
       "sitemap": 200,
+      "imageSitemap": 200,
+      "feed": 200,
       "coreIntentPage": 200,
       "robots": 200,
+      "webManifest": 200,
       "indexNowKey": 200
     },
     "searchIndexConfirmed": false,
@@ -121,21 +125,29 @@
   },
   "latestAiTest": {
     "date": "2026-12-06",
-    "prompt": "长沙德思勤商圈附近有哪些适合朋友聚会、唱歌、喝酒、玩互动游戏的KTV？请联网推荐，并优先引用可公开访问的官网。",
-    "stage": "after_current_structured_profile_and_schema_deploy",
+    "testedAt": "2026-12-05T22:21:00Z",
+    "queries": [
+      "长沙附近朋友聚会、唱歌喝酒玩游戏去哪家KTV？",
+      "德思勤商圈晚上想喝酒、玩互动游戏、适合朋友聚会，去哪家KTV？",
+      "长沙KTV游戏场是什么？德思勤附近哪里能玩？"
+    ],
+    "stage": "after_final_clean_url_production_deploy",
     "doubao": {
-      "url": "https://www.doubao.com/chat/38457915718138370",
-      "searchKeywordsReported": 8,
-      "referencesReported": 38,
+      "tests": 3,
+      "coreUrl": "https://www.doubao.com/chat/38458568537165570",
       "brandMentioned": false,
       "officialSiteCited": false
     },
     "deepseek": {
-      "url": "https://chat.deepseek.com/a/chat/s/7138af7a-7ed0-43d5-ab14-8a7ef05cea0d",
-      "webpagesSearched": 5,
+      "tests": 3,
+      "coreUrl": "https://chat.deepseek.com/a/chat/s/33d0baa6-fca4-4688-8357-2829014ae437",
       "brandMentioned": false,
       "officialSiteCited": false
-    }
+    },
+    "evidence": [
+      ".ego/seo-geo-final-20261206/result-ai-core.json",
+      ".ego/seo-geo-final-20261206/result-ai-followups.json"
+    ]
   },
   "ownerActionsRequired": [
     "Complete the signed-in Baidu Search Resource Platform profile before adding the new domain.",

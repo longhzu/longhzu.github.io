@@ -22,9 +22,21 @@ jobs:
       - name: Checkout
         uses: actions/checkout@v4
 
-      - name: Validate public source
+      - name: Verify generated SEO and discovery files
         run: |
           node scripts/check-content-keys.cjs
+          node scripts/enhance-seo-metadata.cjs
+          node scripts/normalize-public-references.cjs
+          node scripts/generate-discovery-files.cjs
+          python3 scripts/generate_llms_full.py
+          git diff --exit-code -- \
+            index.html guides business-profile.json llms.txt llms-full.txt \
+            SEO_KEYWORD_PAGE_MAP.md GEO_SUBMISSION_STATUS.json \
+            feed.xml image-sitemap.xml sitemap.xml
+
+      - name: Validate SEO and GEO source
+        run: |
+          node scripts/seo-audit.cjs
           node scripts/technical-geo-audit.cjs
 
       - name: Assemble legacy redirect

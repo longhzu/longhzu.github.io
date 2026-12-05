@@ -3,10 +3,14 @@
   "short_name": "豪布斯卡KTV",
   "description": "长沙德思勤商圈KTV游戏场，公开开机套价格与微信预约信息。",
   "lang": "zh-CN",
+  "id": "/",
   "start_url": "/",
+  "scope": "/",
   "display": "standalone",
+  "orientation": "portrait-primary",
   "background_color": "#151515",
   "theme_color": "#151515",
+  "categories": ["entertainment", "nightlife", "lifestyle"],
   "icons": [
     {
       "src": "/favicon.svg",

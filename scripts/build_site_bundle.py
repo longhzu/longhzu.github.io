@@ -21,10 +21,14 @@ PUBLIC_FILES = [
     "site.webmanifest",
     "robots.txt",
     "sitemap.xml",
+    "image-sitemap.xml",
+    "feed.xml",
     "llms.txt",
     "llms-full.txt",
     "business-profile.json",
     "404.html",
+    "_headers",
+    "_redirects",
     "4f954d6777eb40fca38760556db9a5af.txt",
     ".nojekyll",
 ]
@@ -33,9 +37,16 @@ PUBLIC_FILES.extend(
     for path in sorted((ROOT / "guides").glob("*.html"))
 )
 PUBLIC_FILES.extend(
-    str(path.relative_to(ROOT)).replace("\\", "/")
-    for path in sorted((ROOT / "assets").rglob("*"))
-    if path.is_file()
+    f"assets/{name}"
+    for name in [
+        "entrance.jpg",
+        "room-blue-grand.jpg",
+        "room-blue-main.jpg",
+        "room-gold-a.jpg",
+        "room-gold-b.jpg",
+        "social-preview.png",
+        "store-front.jpg",
+    ]
 )
 
 with zipfile.ZipFile(OUTPUT_ZIP, "w", compression=zipfile.ZIP_DEFLATED, compresslevel=9) as archive:

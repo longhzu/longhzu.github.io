@@ -197,6 +197,7 @@ window.HAOBUSIKA_CONTENT = {
   openingHoursLabel: "营业时间",
   locationDescription: "先导航到长沙豪布斯卡酒店，再看“实拍”区识别门头与三楼接待入口；多人到店或夜间入场可提前微信说明。",
   locationCta: "查看门头与入口照片",
+  locationMapCta: "打开地图导航 ↗",
   faqEyebrow: "来之前，先了解",
   faqTitle: "你可能想问。",
   faq1Question: "开机套多少钱？",

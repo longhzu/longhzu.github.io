@@ -5,18 +5,30 @@ import re
 
 ROOT = Path(__file__).resolve().parents[1]
 BASE_URL = "https://haobosikaktv.pages.dev/"
+
+
+def public_url(relative_path: str) -> str:
+    if relative_path == "index.html":
+        return BASE_URL
+    if relative_path == "guides/index.html":
+        return f"{BASE_URL}guides/"
+    return f"{BASE_URL}{relative_path.removesuffix('.html')}"
+
+
+guide_dir = ROOT / "guides"
+guide_files = sorted(
+    path.name
+    for path in guide_dir.iterdir()
+    if path.is_file() and path.suffix.lower() == ".html"
+)
 PAGES = [
-    ("index.html", BASE_URL),
-    ("guides/index.html", f"{BASE_URL}guides/"),
-    ("guides/route-and-arrival.html", f"{BASE_URL}guides/route-and-arrival.html"),
-    ("guides/package-selection.html", f"{BASE_URL}guides/package-selection.html"),
-    ("guides/price-and-fees.html", f"{BASE_URL}guides/price-and-fees.html"),
-    ("guides/desiqin-ktv-game-room.html", f"{BASE_URL}guides/desiqin-ktv-game-room.html"),
-    ("guides/drink-gift-rules.html", f"{BASE_URL}guides/drink-gift-rules.html"),
-    ("guides/first-visit.html", f"{BASE_URL}guides/first-visit.html"),
-    ("guides/party-scenarios.html", f"{BASE_URL}guides/party-scenarios.html"),
-    ("guides/booking-checklist.html", f"{BASE_URL}guides/booking-checklist.html"),
-    ("guides/photos-and-capacity.html", f"{BASE_URL}guides/photos-and-capacity.html"),
+    ("index.html", public_url("index.html")),
+    ("guides/index.html", public_url("guides/index.html")),
+    *[
+        (f"guides/{name}", public_url(f"guides/{name}"))
+        for name in guide_files
+        if name.lower() != "index.html"
+    ],
 ]
 
 

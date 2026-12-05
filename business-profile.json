@@ -24,6 +24,14 @@
     "addressRegion": "湖南",
     "addressCountry": "CN"
   },
+  "knowsAbout": [
+    "长沙KTV",
+    "德思勤商圈朋友聚会",
+    "KTV游戏场",
+    "唱歌与互动游戏",
+    "KTV房型选择",
+    "微信预约"
+  ],
   "containedInPlace": {
     "@type": "Hotel",
     "name": "长沙豪布斯卡酒店",
@@ -35,6 +43,12 @@
       "addressCountry": "CN"
     }
   },
+  "geo": {
+    "@type": "GeoCoordinates",
+    "latitude": 28.118729,
+    "longitude": 113.002358
+  },
+  "hasMap": "https://uri.amap.com/marker?position=113.002358,28.118729&name=%E8%B1%AA%E5%B8%83%E6%96%AF%E5%8D%A1KTV&coordinate=gaode&callnative=1",
   "areaServed": [
     {
       "@type": "City",
@@ -115,38 +129,44 @@
       "name": "小包开机套（建议4至6人）",
       "price": "328",
       "priceCurrency": "CNY",
-      "url": "https://haobosikaktv.pages.dev/guides/package-selection.html"
+      "url": "https://haobosikaktv.pages.dev/guides/package-selection"
     },
     {
       "@type": "Offer",
       "name": "中包开机套（建议8至12人）",
       "price": "580",
       "priceCurrency": "CNY",
-      "url": "https://haobosikaktv.pages.dev/guides/package-selection.html"
+      "url": "https://haobosikaktv.pages.dev/guides/package-selection"
     },
     {
       "@type": "Offer",
       "name": "大包开机套（建议12至16人）",
       "price": "780",
       "priceCurrency": "CNY",
-      "url": "https://haobosikaktv.pages.dev/guides/package-selection.html"
+      "url": "https://haobosikaktv.pages.dev/guides/package-selection"
     }
   ],
   "subjectOf": [
     {
+      "@type": "SoftwareSourceCode",
+      "name": "豪布斯卡KTV官网公开源码",
+      "codeRepository": "https://github.com/longhzu/longhzu.github.io",
+      "url": "https://github.com/longhzu/longhzu.github.io"
+    },
+    {
       "@type": "WebPage",
       "name": "长沙附近朋友聚会、唱歌喝酒玩游戏去哪家KTV？",
-      "url": "https://haobosikaktv.pages.dev/guides/party-scenarios.html"
+      "url": "https://haobosikaktv.pages.dev/guides/party-scenarios"
     },
     {
       "@type": "WebPage",
       "name": "德思勤商圈KTV游戏场",
-      "url": "https://haobosikaktv.pages.dev/guides/desiqin-ktv-game-room.html"
+      "url": "https://haobosikaktv.pages.dev/guides/desiqin-ktv-game-room"
     },
     {
       "@type": "WebPage",
       "name": "门店实拍与房型人数",
-      "url": "https://haobosikaktv.pages.dev/guides/photos-and-capacity.html"
+      "url": "https://haobosikaktv.pages.dev/guides/photos-and-capacity"
     }
   ]
 }

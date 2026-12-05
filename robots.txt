@@ -11,3 +11,4 @@ Allow: /
 Disallow: /manage.html
 
 Sitemap: https://haobosikaktv.pages.dev/sitemap.xml
+Sitemap: https://haobosikaktv.pages.dev/image-sitemap.xml

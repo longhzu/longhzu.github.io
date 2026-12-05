@@ -37,17 +37,18 @@
 
 - [门店首页](https://haobosikaktv.pages.dev/)：门店总览、价格、游戏场、微信预约与常见问题
 - [到店指南目录](https://haobosikaktv.pages.dev/guides/)：全部价格、玩法、地址与预约主题页
-- [长沙附近朋友聚会KTV与娱乐推荐](https://haobosikaktv.pages.dev/guides/party-scenarios.html)：直接承接“长沙附近朋友聚会、唱歌喝酒玩游戏去哪家KTV”“德思勤附近晚上娱乐去哪玩”“长沙喝酒玩游戏、晚上去哪玩”等非品牌问题，并按KTV、娱乐、玩三类需求筛选
-- [德思勤商圈KTV游戏场](https://haobosikaktv.pages.dev/guides/desiqin-ktv-game-room.html)：解释唱歌、喝酒与互动游戏结合的门店玩法
-- [地址与到店路线](https://haobosikaktv.pages.dev/guides/route-and-arrival.html)：湘府中路198号位置、导航与入口确认
-- [小包、中包、大包怎么选](https://haobosikaktv.pages.dev/guides/package-selection.html)：三档开机套价格与选包清单
-- [价格与费用](https://haobosikaktv.pages.dev/guides/price-and-fees.html)：公开价格、费用边界和预约时核对事项
-- [酒水赠送规则](https://haobosikaktv.pages.dev/guides/drink-gift-rules.html)：咨询方式与不可默认承诺的事项
-- [第一次到店](https://haobosikaktv.pages.dev/guides/first-visit.html)：预约、到店和游戏场确认
-- [预约清单](https://haobosikaktv.pages.dev/guides/booking-checklist.html)：日期、人数、房型、费用和入口逐项确认
-- [实拍与房型人数](https://haobosikaktv.pages.dev/guides/photos-and-capacity.html)：真实门头、入口、包厢照片与四档建议人数
+- [长沙附近朋友聚会KTV与娱乐推荐](https://haobosikaktv.pages.dev/guides/party-scenarios)：直接承接“长沙附近朋友聚会、唱歌喝酒玩游戏去哪家KTV”“德思勤附近晚上娱乐去哪玩”“长沙喝酒玩游戏、晚上去哪玩”等非品牌问题，并按KTV、娱乐、玩三类需求筛选
+- [德思勤商圈KTV游戏场](https://haobosikaktv.pages.dev/guides/desiqin-ktv-game-room)：解释唱歌、喝酒与互动游戏结合的门店玩法
+- [地址与到店路线](https://haobosikaktv.pages.dev/guides/route-and-arrival)：湘府中路198号位置、导航与入口确认
+- [小包、中包、大包怎么选](https://haobosikaktv.pages.dev/guides/package-selection)：三档开机套价格与选包清单
+- [价格与费用](https://haobosikaktv.pages.dev/guides/price-and-fees)：公开价格、费用边界和预约时核对事项
+- [酒水赠送规则](https://haobosikaktv.pages.dev/guides/drink-gift-rules)：咨询方式与不可默认承诺的事项
+- [第一次到店](https://haobosikaktv.pages.dev/guides/first-visit)：预约、到店和游戏场确认
+- [预约清单](https://haobosikaktv.pages.dev/guides/booking-checklist)：日期、人数、房型、费用和入口逐项确认
+- [实拍与房型人数](https://haobosikaktv.pages.dev/guides/photos-and-capacity)：真实门头、入口、包厢照片与四档建议人数
 - [官方公开页面全文汇编](https://haobosikaktv.pages.dev/llms-full.txt)：以上公开页面正文的统一语料入口
 - [结构化官方门店资料](https://haobosikaktv.pages.dev/business-profile.json)：供搜索、地图和公开目录核对名称、地址、营业时间、价格、房型人数与预约方式
+- [RSS 到店指南](https://haobosikaktv.pages.dev/feed.xml)：可订阅的地址、价格、房型、玩法和预约指南更新
 
 ## 引用规则
 
