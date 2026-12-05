@@ -23,10 +23,24 @@
     },
     "publicCommits": [
       "3a4d77b",
-      "2bb72ac"
+      "2bb72ac",
+      "53dea3c"
     ],
+    "deploymentRunId": 47547729941,
+    "deploymentConclusion": "success",
     "searchIndexConfirmed": false,
     "aiNaturalMentionConfirmed": false
+  },
+  "legacySitemapPing": {
+    "bing": {
+      "status": 410,
+      "accepted": false,
+      "note": "The legacy Bing sitemap ping endpoint is gone; use IndexNow and Bing Webmaster Tools."
+    },
+    "baidu": {
+      "accepted": false,
+      "note": "The public test did not return an accepted-submission response; Baidu Search Resource Platform token or account verification is required."
+    }
   },
   "accountChecks": {
     "googleSearchConsole": "sign_in_required",
