@@ -1,0 +1,18 @@
+{
+  "name": "璞竷鏂崱KTV",
+  "short_name": "璞竷鏂崱KTV",
+  "description": "闀挎矙寰锋€濆嫟鍟嗗湀KTV娓告垙鍦猴紝鍏紑寮€鏈哄浠锋牸涓庡井淇￠绾︿俊鎭€�",
+  "lang": "zh-CN",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#151515",
+  "theme_color": "#151515",
+  "icons": [
+    {
+      "src": "/favicon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    }
+  ]
+}
