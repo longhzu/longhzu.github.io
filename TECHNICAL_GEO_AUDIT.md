@@ -1,6 +1,6 @@
 # 豪布斯卡KTV 技术 GEO 审计
 
-审计时间：2026-12-05 23:12（Asia/Shanghai）
+审计时间：2026-12-06（Asia/Shanghai）
 
 审计对象：<https://haobosikaktv.pages.dev/> 及当前工作区中的 11 个公开页面。
 
@@ -8,7 +8,7 @@
 
 公开站点的基础抓取条件已经合格：11 个页面都返回 HTTP 200，使用 HTTPS，声明可索引和 canonical，站点地图与 sitemap 一致，核心门店事实直接存在于 HTML，不依赖 JavaScript 才能被读取。`robots.txt`、`sitemap.xml`、`llms.txt` 和 `llms-full.txt` 均公开可访问；完整 Markdown 语料也已从 `llms.txt` 建立入口。
 
-当前没有发现会阻止搜索引擎或 AI 系统抓取页面的硬错误。静态审计覆盖 11 个公开页面，结果为 0 个错误、0 个警告。指南 Article 实体、Open Graph、Twitter 卡片、商家实体引用、图片固有尺寸与价格口径均已完成补齐。
+当前没有发现会阻止搜索引擎或 AI 系统抓取页面的硬错误。静态审计覆盖 11 个公开页面，结果为 0 个错误、0 个警告。指南 Article 实体、Open Graph、Twitter 卡片、商家实体引用、图片固有尺寸与价格口径均已完成补齐。9 篇指南还通过可见面包屑、`BreadcrumbList` 与指南 `CollectionPage` 建立了对应关系。
 
 本次还发现并修复了首页桌面端的水平溢出。hero 图片同时受 `min-height:480px`、`16/11` 比例和 `<figure>` 默认外边距影响，在 1440 px 视口中向右多出 52 px。修复位于 `styles.css`，随后 11 个页面在 1920、1440、1024、768、375、320 px 六档宽度下共 66 次渲染检查全部通过。
 
@@ -31,6 +31,7 @@
 | 关键交互 | 房型切换会更新预约话术；微信与预约内容复制入口可用 |
 | 内容配置 | 233 个引用、256 个配置字段，缺失 0 |
 | 文章结构化数据 | 9 个 Article 均有正式 URL、页面主体、发布时间、更新时间、作者与发布者引用 |
+| 指南层级关系 | 9 篇指南的可见面包屑均对应 `BreadcrumbList`；Article 通过 `isPartOf` 归入指南 CollectionPage，CollectionPage 通过 `hasPart` 列出全部 9 篇 |
 | 分享元数据 | 11 个公开页面均有完整的 Open Graph 与 Twitter 卡片字段 |
 | 实体一致性 | 指南页的商家 `about`、Article 作者与发布者均引用首页 `#business` 实体 |
 | 图片布局稳定性 | 路线页与实拍页的 8 张指南图片均声明实际 `width`、`height` |
@@ -46,7 +47,7 @@
 
 - 已从最终源码重新生成 `site.zip` 和 `site.bundle.b64`。
 - GitHub Actions 会在后续提交时再次从源码构建，避免仓库内预构建副本与内容修改脱节。
-- 审计时，源码与部署包已进入本地提交 `4527acc`（`Strengthen non-brand GEO discovery signals`）；本地 `main` 仍领先当前的 `origin/main`，尚未由本次工作推送。GitHub Pages 线上版本仍以实际部署状态为准。
+- 最新版已经通过 Cloudflare Pages 正式发布。公网复核脚本检查 11 个页面和 6 个抓取或机器可读资源，全部返回 HTTP 200，错误为 0。
 
 如果之后继续修改内容并通过本地文件上传、离线压缩包或其他方式发布，发布前可重新运行：
 
@@ -82,11 +83,15 @@ python scripts/build_site_bundle.py
 
 路线页的 2 张图片和实拍页的 6 张图片现已写入源文件实际宽高，浏览器可以在图片加载前预留正确比例，降低布局位移风险。
 
+### 8. 指南导航已形成机器可读层级
+
+9 篇指南的可见面包屑现在都增加“到店指南”入口，并为相同层级发布 `BreadcrumbList`。每篇 Article 通过 `isPartOf` 指向指南 CollectionPage，CollectionPage 则通过 `hasPart` 列出全部 9 篇 Article，帮助搜索与 AI 系统理解首页、指南目录和单篇指南之间的关系。
+
 ## 品牌与来源建议
 
-正式 URL 目前位于 `github.io` 子域，结构化数据中的唯一 `sameAs` 又指向 GitHub 仓库。这足以让爬虫访问页面，但对外部搜索系统而言，独立域名、地图商户页、内容平台资料页和可核验的门店资料通常能提供更强的身份与一致性信号。
+正式 URL 现在统一为 `https://haobosikaktv.pages.dev/`。旧 `longhzu.github.io` 已改为跳转正式官网，GitHub 仓库继续作为公开源码来源。独立地图商户页和可核验的门店资料仍是下一步提高实体一致性的重点。
 
-若迁移到自有域名，应一次性更新 canonical、OG URL、sitemap、robots、JSON-LD、`llms.txt` 与 `llms-full.txt`，并保留旧 URL 到新 URL 的 301 跳转。
+canonical、Open Graph URL、sitemap、robots、JSON-LD、`llms.txt` 与 `llms-full.txt` 已统一使用正式域名。GitHub Pages 的静态托管只能提供前端跳转和 canonical，不能生成真正的 HTTP 301；因此不要再把旧地址作为正式官网使用。
 
 ## 内容边界
 
@@ -98,6 +103,7 @@ python scripts/build_site_bundle.py
 
 ```text
 node scripts/technical-geo-audit.cjs
+node scripts/verify-live-geo.cjs
 node scripts/technical-geo-render-audit.cjs
 node scripts/check-content-keys.cjs
 node scripts/validate-geo-pages.cjs

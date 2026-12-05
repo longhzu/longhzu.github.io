@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updatedAt": "2026-12-06",
+  "updatedAt": "2026-12-06T05:05:00+08:00",
   "site": {
     "homepage": "https://haobosikaktv.pages.dev/",
     "coreIntentPage": "https://haobosikaktv.pages.dev/guides/party-scenarios.html",
@@ -13,23 +13,46 @@
     "crawlableRobots": true,
     "sitemapPresent": true,
     "indexNowAccepted": true,
+    "lastIndexNowSubmission": {
+      "checkedAt": "2026-12-06T05:00:00+08:00",
+      "httpStatus": 200,
+      "submittedUrlCount": 11
+    },
     "businessProfilePublished": true,
+    "cloudflarePagesProductionDeploymentConfirmed": true,
+    "liveVerification": {
+      "checkedAt": "2026-12-06T05:00:00+08:00",
+      "pagesChecked": 11,
+      "resourcesChecked": 6,
+      "errors": 0,
+      "guideBreadcrumbCoverage": "9/9",
+      "oldDomainReferencesInLiveSite": 0
+    },
+    "legacyGithubRedirect": {
+      "implemented": true,
+      "target": "https://haobosikaktv.pages.dev/"
+    },
     "publicEndpointsVerified": {
       "homepage": 200,
       "businessProfile": 200,
       "llms": 200,
+      "llmsFull": 200,
       "sitemap": 200,
-      "coreIntentPage": 200
+      "coreIntentPage": 200,
+      "robots": 200,
+      "indexNowKey": 200
     },
-    "publicCommits": [
-      "3a4d77b",
-      "2bb72ac",
-      "53dea3c"
-    ],
-    "deploymentRunId": 47547729941,
-    "deploymentConclusion": "success",
     "searchIndexConfirmed": false,
-    "aiNaturalMentionConfirmed": false
+    "aiNaturalMentionConfirmed": false,
+    "publicSearchCheck": {
+      "checkedAt": "2026-12-06T04:45:03+08:00",
+      "query": "site:haobosikaktv.pages.dev 豪布斯卡KTV",
+      "google": "no_results",
+      "baidu": "no_results",
+      "so360": "no_results",
+      "bing": "domain_not_surfaced",
+      "sogou": "captcha_blocked"
+    }
   },
   "legacySitemapPing": {
     "bing": {
@@ -46,40 +69,89 @@
     "googleSearchConsole": "sign_in_required",
     "bingWebmasterTools": "sign_in_required",
     "toutiaoSearchResource": "sign_in_required",
-    "baiduSearchResource": "sign_in_required",
+    "baiduSearchResource": "signed_in_account_profile_incomplete",
     "so360Webmaster": "sign_in_required",
-    "amapMerchant": "sign_in_required"
+    "amapMerchant": "sign_in_required_captcha_on_public_detail",
+    "tencentMapMerchant": "sign_in_required_legacy_ownership_portal_unreachable",
+    "map360": "sign_in_required",
+    "baiduMapMerchant": "web_submission_disabled_use_mobile_app"
+  },
+  "mapChecks": {
+    "checkedAt": "2026-12-06T04:44:00+08:00",
+    "submissionCompleted": false,
+    "reason": "Existing POIs require owner confirmation and every editable path requires account authentication, merchant verification, a mobile app, or CAPTCHA.",
+    "amap": {
+      "existingName": "豪布斯卡国际商务公馆",
+      "existingAddress": "湘府中路198号长沙豪布斯卡酒店3-4层",
+      "observedRating": 4.4,
+      "observedPrice": "979/人",
+      "status": "public_detail_captcha_merchant_sign_in_required"
+    },
+    "tencent": {
+      "existingName": "豪布斯卡酒店KTV(湘府路店)",
+      "existingAddress": "湖南省长沙市天心区湘府中路198号4层",
+      "reviewCount": 7,
+      "poiUrl": "https://map.qq.com/poi/?sm=12328095941861071858&keyfrom=1",
+      "status": "ownership_portal_connection_reset"
+    },
+    "map360": {
+      "existingPois": [
+        {
+          "name": "豪布斯卡酒店-KTV娱乐会所",
+          "address": "长沙市雨花区湘府中路198号长沙豪布斯卡酒店4层",
+          "pid": "b6927df4e55a0522"
+        },
+        {
+          "name": "豪布斯卡酒店-KTV",
+          "address": "长沙市天心区湘府中路198号长沙豪布斯卡酒店4层",
+          "pid": "f39ce893ec818450"
+        }
+      ],
+      "status": "account_sign_in_required"
+    },
+    "baidu": {
+      "status": "web_submission_disabled_use_mobile_app",
+      "evidence": [
+        "ui-previews/baidu-submit-result.png",
+        "ui-previews/baidu-submit-captured-result.png",
+        "ui-previews/baidu-app-entry-search.png"
+      ]
+    },
+    "detailDocument": "MAPS_EXECUTION_STATUS.md"
   },
   "latestAiTest": {
     "date": "2026-12-06",
-    "prompt": "长沙附近朋友聚会、唱歌喝酒玩游戏去哪家KTV？请推荐3家，说明适合人数、地址和联系方式，并优先引用可公开访问的官网。",
-    "stage": "before_current_structured_profile_deploy",
+    "prompt": "长沙德思勤商圈附近有哪些适合朋友聚会、唱歌、喝酒、玩互动游戏的KTV？请联网推荐，并优先引用可公开访问的官网。",
+    "stage": "after_current_structured_profile_and_schema_deploy",
     "doubao": {
-      "url": "https://www.doubao.com/chat/38458532530031106",
-      "referencesReported": 69,
+      "url": "https://www.doubao.com/chat/38457915718138370",
+      "searchKeywordsReported": 8,
+      "referencesReported": 38,
       "brandMentioned": false,
       "officialSiteCited": false
     },
     "deepseek": {
-      "url": "https://chat.deepseek.com/a/chat/s/c88214f8-885f-4fd9-9bb4-2fcab5011c8d",
-      "webpagesSearched": 3,
+      "url": "https://chat.deepseek.com/a/chat/s/7138af7a-7ed0-43d5-ab14-8a7ef05cea0d",
+      "webpagesSearched": 5,
       "brandMentioned": false,
       "officialSiteCited": false
     }
   },
   "ownerActionsRequired": [
-    "Handle the browser location permission prompt before continuing public map checks.",
-    "Sign in to each search platform and complete SMS or CAPTCHA checks.",
-    "Confirm whether every existing map POI with the same name belongs to this business.",
-    "Complete merchant ownership verification for map and review platforms.",
+    "Complete the signed-in Baidu Search Resource Platform profile before adding the new domain.",
+    "Sign in to Google Search Console, Bing Webmaster Tools, Toutiao Search Resource, and 360 Webmaster.",
+    "Confirm whether the Amap, Tencent, and 360 POIs listed in MAPS_EXECUTION_STATUS.md belong to this business.",
+    "Sign in to Amap, Tencent Map, and 360 Map; complete merchant ownership verification, then submit the canonical third-floor address.",
+    "Use the Baidu Map mobile app to repeat the merchant-entry flow because the PC submission service is disabled.",
     "Provide any generated site verification meta tag or HTML file to the agent.",
     "Use only store-operated accounts for external factual posts."
   ],
   "agentActionsAvailableAfterOwnerVerification": [
-    "Install verification meta tags or files and redeploy GitHub Pages.",
+    "Install verification meta tags or files and redeploy Cloudflare Pages.",
     "Submit the sitemap and request indexing for the homepage and core intent page.",
     "Record platform response evidence without treating submission as indexing.",
-    "Recheck search results and rerun the AI test matrix after an indexing delay."
+    "Recheck search results and rerun the AI test matrix after an indexing delay.",
+    "Submit prepared map corrections after the owner confirms POI ownership and completes platform sign-in."
   ],
   "nextReviewHours": [
     24,

@@ -30,7 +30,7 @@
 
 ## 当前状态
 
-正式站点由 GitHub Pages 的 GitHub Actions 发布，首页、指南目录和 9 个指南页共 11 个公开 URL，均允许搜索抓取；内容设置页保留 `noindex`。结构化门店资料已通过网页提交 `3a4d77b` 和构建提交 `2bb72ac` 成功发布，首页、`business-profile.json`、`llms.txt`、sitemap 和核心意图页均返回 HTTP 200，全部 URL 已再次提交 IndexNow。用户在登录状态下完成了豆包和 DeepSeek 的真实联网测试：三组非品牌问题、两个平台共 6 次回答，加上新版资料发布前的一次单题对照，均未出现“豪布斯卡KTV”，也未引用官网。Google、搜狗、头条搜索和 360 的 `site:longhzu.github.io` 查询均未返回本站，百度触发安全验证，Bing 未返回本站结果。公开网页版的 Google Search Console、Bing Webmaster Tools、百度搜索资源平台、360 站长平台和高德商家平台也显示未登录，因此搜索和地图提交仍需本人完成账号验证。由此可见，页面公开可抓取，但搜索引擎索引、地图商家实体和外部可信引用仍未建立完成。准确结果与证据见 `AI_FOURTH_ROUND_RESULTS.md`、`AI_THIRD_ROUND_RESULTS.md`、`CITATION_STRATEGY.md` 和 `GEO_EXECUTION_STATUS.md`。
+正式站点已迁移到 `https://haobosikaktv.pages.dev/`，首页、指南目录和 9 个指南页共 11 个公开 URL，均允许搜索抓取；内容设置页保留 `noindex`。2026-12-06 最新版已在 Cloudflare Pages 发布，11 个页面和 6 个抓取或机器可读资源完成公网复核，错误为 0；9 篇指南均有面包屑和 CollectionPage 层级，公开内容没有旧域名。IndexNow 已再次接受 11 个网址。旧 GitHub Pages 地址已改为跳转正式官网，GitHub 仓库继续作为公开源码来源。最新不提供网址的豆包和 DeepSeek 自然搜索仍未主动推荐“豪布斯卡KTV”或新域名；这个结果说明搜索索引和门店实体关联仍需等待平台与真实商户资料进展，不能写成已经收录。账号和地图阻塞见 `GEO_EXECUTION_STATUS.md`、`INDEXING_CONSOLE_STATUS.md` 和 `MAPS_EXECUTION_STATUS.md`。
 
 门店楼层和入口已有实拍佐证，房型人数、赠酒品牌与酒水价目也已补充：小包建议4–6人、中包8–12人、大包12–16人、999等超大包厢18–22人；雪花清爽和雪花冰八可联系订房经理咨询赠送。开机套时长、包含项目、实际赠送件数、适用房型和加时规则仍需向门店确认，页面不得补写。逐项核对与补资料模板见 `STORE_INPUT_CHECKLIST.md`。
 
@@ -54,6 +54,10 @@
 - `AI_SECOND_ROUND_RESULTS.md`：新版上线后的自然搜索、缓存直读、部署和索引状态。
 - `AI_THIRD_ROUND_RESULTS.md`：豆包和 DeepSeek 登录后的 T+0 非品牌问答、真实引用来源和后续验收标准。
 - `AI_FOURTH_ROUND_RESULTS.md`：结构化资料公网发布前的单题对照、成功部署、IndexNow 重提与复测口径。
+- `AI_FIFTH_ROUND_RESULTS.md`：迁移到 `haobosikaktv.pages.dev` 后的公网复核、自然搜索和指定 URL 读取结果。
+- `AI_SIXTH_ROUND_RESULTS.md`：最新结构化页面发布后的豆包和 DeepSeek 非品牌自然搜索复测。
+- `MAPS_EXECUTION_STATUS.md`：高德、腾讯、360 和百度地图真实检索、旧实体与账号阻塞。
+- `INDEXING_CONSOLE_STATUS.md`：搜索站长平台登录状态、IndexNow 提交和公开站内搜索结果。
 - `STORE_INPUT_CHECKLIST.md`：门店资料已使用项、仍缺失项和补资料模板。
 - `AI_TEST_MATRIX.md`：60 个 AI 搜索问题与测试记录口径。
 - `GEO_SUBMISSION_PACK.md`：可直接复制到搜索、地图和商户平台的统一字段、介绍文案、提交检查表与账号分工。

@@ -3,6 +3,8 @@
 .upload-assets/
 ego-geo-submission-pack/
 site.zip
+_deploy/
+.deploy-current-*/
 _publish-copy/
 .tools/
 .local/

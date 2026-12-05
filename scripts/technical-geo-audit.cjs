@@ -4,6 +4,7 @@ const path = require("path");
 const root = path.resolve(__dirname, "..");
 const baseUrl = "https://haobosikaktv.pages.dev/";
 const businessId = `${baseUrl}#business`;
+const guideCollectionId = `${baseUrl}guides/#collection`;
 const publicPages = [
   ["index.html", baseUrl],
   ["guides/index.html", `${baseUrl}guides/`],
@@ -148,9 +149,19 @@ for (const [relativePath, expectedUrl] of publicPages) {
 
   const schemaTypes = [];
   let articleSchema = null;
+  const breadcrumbSchemas = [];
+  let collectionSchema = null;
   walkSchema(schemaBlocks, node => {
     if (node["@type"]) schemaTypes.push(node["@type"]);
-    if (node["@type"] === "Article" && !articleSchema) articleSchema = node;
+    if (
+      node["@type"] === "Article" &&
+      (node.url || node.headline) &&
+      !articleSchema
+    ) {
+      articleSchema = node;
+    }
+    if (node["@type"] === "BreadcrumbList") breadcrumbSchemas.push(node);
+    if (node["@type"] === "CollectionPage" && !collectionSchema) collectionSchema = node;
     if (
       typeof node.priceRange === "string" &&
       node.priceRange.includes("328") &&
@@ -196,6 +207,64 @@ for (const [relativePath, expectedUrl] of publicPages) {
     }
     if (articleSchema.about?.["@id"] !== businessId) {
       warnings.push(`${relativePath}: Article about does not reference the homepage business`);
+    }
+  }
+  if (relativePath.startsWith("guides/") && relativePath !== "guides/index.html") {
+    if (articleSchema?.isPartOf?.["@id"] !== guideCollectionId) {
+      errors.push(`${relativePath}: Article is not linked to the guide collection`);
+    }
+    if (articleSchema?.breadcrumb?.["@id"] !== `${expectedUrl}#breadcrumb`) {
+      errors.push(`${relativePath}: Article does not reference its breadcrumb list`);
+    }
+    const breadcrumb = breadcrumbSchemas[0];
+    const items = breadcrumb?.itemListElement || [];
+    const expectedBreadcrumb = [
+      [1, baseUrl],
+      [2, `${baseUrl}guides/`],
+      [3, expectedUrl]
+    ];
+    if (breadcrumb?.["@id"] !== `${expectedUrl}#breadcrumb`) {
+      errors.push(`${relativePath}: BreadcrumbList @id does not match its canonical URL`);
+    }
+    if (items.length !== expectedBreadcrumb.length) {
+      errors.push(`${relativePath}: BreadcrumbList should contain ${expectedBreadcrumb.length} items`);
+    }
+    expectedBreadcrumb.forEach(([position, itemUrl]) => {
+      const item = items.find(candidate => candidate.position === position);
+      if (!item || item["@type"] !== "ListItem" || !item.name || item.item !== itemUrl) {
+        errors.push(`${relativePath}: BreadcrumbList item ${position} is incomplete or mismatched`);
+      }
+    });
+  }
+  if (relativePath === "guides/index.html") {
+    if (!collectionSchema) {
+      errors.push(`${relativePath}: missing CollectionPage schema`);
+    } else {
+      const parts = collectionSchema.hasPart || [];
+      const expectedParts = publicPages
+        .filter(([pagePath]) => pagePath.startsWith("guides/") && pagePath !== "guides/index.html")
+        .map(([, pageUrl]) => `${pageUrl}#article`)
+        .sort();
+      const actualParts = parts
+        .filter(part => part?.["@type"] === "Article")
+        .map(part => part["@id"] || "")
+        .sort();
+      if (
+        collectionSchema["@id"] !== guideCollectionId ||
+        JSON.stringify(actualParts) !== JSON.stringify(expectedParts)
+      ) {
+        errors.push(`${relativePath}: CollectionPage hasPart does not list every guide Article`);
+      }
+    }
+    const breadcrumb = breadcrumbSchemas[0];
+    const items = breadcrumb?.itemListElement || [];
+    if (
+      breadcrumb?.["@id"] !== `${expectedUrl}#breadcrumb` ||
+      items.length !== 2 ||
+      items[0]?.item !== baseUrl ||
+      items[1]?.item !== expectedUrl
+    ) {
+      errors.push(`${relativePath}: guide-index breadcrumb is incomplete or mismatched`);
     }
   }
 
