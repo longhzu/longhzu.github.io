@@ -4,13 +4,13 @@
 
 首批页面：
 
-1. `desiqin-ktv-game-room.html`：德思勤商圈 KTV 游戏场是什么。
-2. `package-selection.html`：小包、中包、大包怎么选。
-3. `price-and-fees.html`：328、580、780 元开机套与费用边界。
-4. `drink-gift-rules.html`：预约开机套后的酒水赠送咨询方式。
-5. `first-visit.html`：第一次到店和游戏场体验流程。
-6. `route-and-arrival.html`：湘府中路 198 号地址与到店核对项。
-7. `party-scenarios.html`：朋友、生日和小型团体聚会怎么问。
+1. `party-scenarios.html`：直接承接“长沙德思勤附近朋友聚会、唱歌喝酒玩游戏去哪家KTV”的非品牌问题，按位置、人数、预算、玩法和预约边界筛选。
+2. `desiqin-ktv-game-room.html`：解释 KTV 游戏场是什么，以及它与普通唱歌场景的区别。
+3. `package-selection.html`：小包、中包、大包怎么选。
+4. `price-and-fees.html`：328、580、780 元开机套与费用边界。
+5. `drink-gift-rules.html`：预约开机套后的酒水赠送咨询方式。
+6. `first-visit.html`：第一次到店和游戏场体验流程。
+7. `route-and-arrival.html`：湘府中路 198 号地址与到店核对项。
 8. `booking-checklist.html`：预约前必须确认的问题。
 9. `photos-and-capacity.html`：真实门头、入口、包厢照片与各房型建议人数。
 

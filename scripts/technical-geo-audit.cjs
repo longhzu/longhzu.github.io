@@ -1,0 +1,288 @@
+const fs = require("fs");
+const path = require("path");
+
+const root = path.resolve(__dirname, "..");
+const baseUrl = "https://longhzu.github.io/";
+const businessId = `${baseUrl}#business`;
+const publicPages = [
+  ["index.html", baseUrl],
+  ["guides/index.html", `${baseUrl}guides/`],
+  ["guides/route-and-arrival.html", `${baseUrl}guides/route-and-arrival.html`],
+  ["guides/package-selection.html", `${baseUrl}guides/package-selection.html`],
+  ["guides/price-and-fees.html", `${baseUrl}guides/price-and-fees.html`],
+  ["guides/desiqin-ktv-game-room.html", `${baseUrl}guides/desiqin-ktv-game-room.html`],
+  ["guides/drink-gift-rules.html", `${baseUrl}guides/drink-gift-rules.html`],
+  ["guides/first-visit.html", `${baseUrl}guides/first-visit.html`],
+  ["guides/party-scenarios.html", `${baseUrl}guides/party-scenarios.html`],
+  ["guides/booking-checklist.html", `${baseUrl}guides/booking-checklist.html`],
+  ["guides/photos-and-capacity.html", `${baseUrl}guides/photos-and-capacity.html`]
+];
+
+function read(relativePath) {
+  return fs.readFileSync(path.join(root, relativePath), "utf8");
+}
+
+function firstMatch(html, expression) {
+  const match = html.match(expression);
+  return match ? match[1] : "";
+}
+
+function attrs(tag) {
+  const values = {};
+  const expression = /([^\s=/>]+)(?:\s*=\s*(?:"([^"]*)"|'([^']*)'|([^\s"'=<>`]+)))?/g;
+  let match;
+  while ((match = expression.exec(tag))) {
+    values[match[1]] = match[2] ?? match[3] ?? match[4] ?? "";
+  }
+  return values;
+}
+
+function stripHtml(html) {
+  return html
+    .replace(/<script\b[\s\S]*?<\/script>/gi, " ")
+    .replace(/<style\b[\s\S]*?<\/style>/gi, " ")
+    .replace(/<svg\b[\s\S]*?<\/svg>/gi, " ")
+    .replace(/<[^>]+>/g, " ")
+    .replace(/&nbsp;/gi, " ")
+    .replace(/&amp;/gi, "&")
+    .replace(/\s+/g, " ")
+    .trim();
+}
+
+function walkSchema(value, callback) {
+  if (Array.isArray(value)) {
+    value.forEach(item => walkSchema(item, callback));
+    return;
+  }
+  if (!value || typeof value !== "object") return;
+  callback(value);
+  Object.values(value).forEach(item => walkSchema(item, callback));
+}
+
+function resolveLocalLink(sourcePath, href) {
+  const cleanHref = href.split("#")[0].split("?")[0];
+  if (!cleanHref || /^(?:https?:|mailto:|tel:|javascript:)/i.test(cleanHref)) return null;
+  const sourceDirectory = path.dirname(path.join(root, sourcePath));
+  let target = cleanHref.startsWith("/")
+    ? path.join(root, cleanHref.slice(1))
+    : path.resolve(sourceDirectory, cleanHref);
+  if (cleanHref.endsWith("/")) target = path.join(target, "index.html");
+  return target;
+}
+
+const results = [];
+const errors = [];
+const warnings = [];
+
+for (const [relativePath, expectedUrl] of publicPages) {
+  const html = read(relativePath);
+  const title = firstMatch(html, /<title>([\s\S]*?)<\/title>/i).trim();
+  const description = firstMatch(
+    html,
+    /<meta\s+name=["']description["']\s+content=["']([^"']*)["']/i
+  ).trim();
+  const robots = firstMatch(
+    html,
+    /<meta\s+name=["']robots["']\s+content=["']([^"']*)["']/i
+  ).trim();
+  const canonical = firstMatch(
+    html,
+    /<link\s+rel=["']canonical["']\s+href=["']([^"']*)["']/i
+  ).trim();
+  const h1Count = (html.match(/<h1\b/gi) || []).length;
+  const lang = firstMatch(html, /<html\b[^>]*\blang=["']([^"']*)["']/i);
+  const ogTitle = firstMatch(
+    html,
+    /<meta\s+property=["']og:title["']\s+content=["']([^"']*)["']/i
+  );
+  const ogDescription = firstMatch(
+    html,
+    /<meta\s+property=["']og:description["']\s+content=["']([^"']*)["']/i
+  );
+  const twitterCard = firstMatch(
+    html,
+    /<meta\s+name=["']twitter:card["']\s+content=["']([^"']*)["']/i
+  );
+  const ogType = firstMatch(
+    html,
+    /<meta\s+property=["']og:type["']\s+content=["']([^"']*)["']/i
+  );
+  const ogUrl = firstMatch(
+    html,
+    /<meta\s+property=["']og:url["']\s+content=["']([^"']*)["']/i
+  );
+  const ogImage = firstMatch(
+    html,
+    /<meta\s+property=["']og:image["']\s+content=["']([^"']*)["']/i
+  );
+  const ogLocale = firstMatch(
+    html,
+    /<meta\s+property=["']og:locale["']\s+content=["']([^"']*)["']/i
+  );
+  const ogSiteName = firstMatch(
+    html,
+    /<meta\s+property=["']og:site_name["']\s+content=["']([^"']*)["']/i
+  );
+  const twitterTitle = firstMatch(
+    html,
+    /<meta\s+name=["']twitter:title["']\s+content=["']([^"']*)["']/i
+  );
+  const twitterDescription = firstMatch(
+    html,
+    /<meta\s+name=["']twitter:description["']\s+content=["']([^"']*)["']/i
+  );
+  const twitterImage = firstMatch(
+    html,
+    /<meta\s+name=["']twitter:image["']\s+content=["']([^"']*)["']/i
+  );
+  const schemaBlocks = [];
+  const schemaExpression = /<script\s+type=["']application\/ld\+json["']\s*>([\s\S]*?)<\/script>/gi;
+  let schemaMatch;
+  while ((schemaMatch = schemaExpression.exec(html))) {
+    try {
+      schemaBlocks.push(JSON.parse(schemaMatch[1]));
+    } catch (error) {
+      errors.push(`${relativePath}: invalid JSON-LD (${error.message})`);
+    }
+  }
+
+  const schemaTypes = [];
+  let articleSchema = null;
+  walkSchema(schemaBlocks, node => {
+    if (node["@type"]) schemaTypes.push(node["@type"]);
+    if (node["@type"] === "Article" && !articleSchema) articleSchema = node;
+    if (
+      typeof node.priceRange === "string" &&
+      node.priceRange.includes("328") &&
+      (!node.priceRange.includes("开机套") || !node.priceRange.includes("酒水另计"))
+    ) {
+      warnings.push(`${relativePath}: priceRange does not limit the range to entrance packages`);
+    }
+  });
+  const plainText = stripHtml(html);
+
+  if (!title) errors.push(`${relativePath}: missing title`);
+  if (!description) errors.push(`${relativePath}: missing meta description`);
+  if (canonical !== expectedUrl) {
+    errors.push(`${relativePath}: canonical is ${canonical || "missing"}, expected ${expectedUrl}`);
+  }
+  if (!/(?:^|,)\s*index\b/i.test(robots)) {
+    errors.push(`${relativePath}: public page is not marked indexable`);
+  }
+  if (h1Count !== 1) errors.push(`${relativePath}: expected one h1, found ${h1Count}`);
+  if (!lang) errors.push(`${relativePath}: missing html lang`);
+  if (!schemaBlocks.length) warnings.push(`${relativePath}: no JSON-LD`);
+  if (!ogType || !ogTitle || !ogDescription || !ogUrl || !ogImage || !ogLocale || !ogSiteName) {
+    warnings.push(`${relativePath}: incomplete Open Graph metadata`);
+  }
+  if (!twitterCard || !twitterTitle || !twitterDescription || !twitterImage) {
+    warnings.push(`${relativePath}: incomplete Twitter card metadata`);
+  }
+  if (articleSchema) {
+    for (const property of ["url", "mainEntityOfPage", "datePublished", "dateModified"]) {
+      if (!articleSchema[property]) warnings.push(`${relativePath}: Article missing ${property}`);
+    }
+    if (articleSchema["@id"] !== `${expectedUrl}#article`) {
+      warnings.push(`${relativePath}: Article @id does not match its canonical URL`);
+    }
+    if (articleSchema.url !== expectedUrl || articleSchema.mainEntityOfPage !== expectedUrl) {
+      warnings.push(`${relativePath}: Article URL does not match canonical`);
+    }
+    if (articleSchema.author?.["@id"] !== businessId) {
+      warnings.push(`${relativePath}: Article author does not reference the homepage business`);
+    }
+    if (articleSchema.publisher?.["@id"] !== businessId) {
+      warnings.push(`${relativePath}: Article publisher does not reference the homepage business`);
+    }
+    if (articleSchema.about?.["@id"] !== businessId) {
+      warnings.push(`${relativePath}: Article about does not reference the homepage business`);
+    }
+  }
+
+  const images = [...html.matchAll(/<img\b[^>]*>/gi)].map(match => attrs(match[0]));
+  for (const image of images) {
+    if (!image.src && Object.hasOwn(image, "hidden")) continue;
+    if (!image.alt) warnings.push(`${relativePath}: image missing alt text`);
+    if (!image.width || !image.height) {
+      warnings.push(`${relativePath}: image missing intrinsic dimensions (${image.src || "unknown"})`);
+    }
+  }
+
+  const links = [...html.matchAll(/<a\b[^>]*>/gi)]
+    .map(match => attrs(match[0]).href)
+    .filter(Boolean);
+  for (const href of links) {
+    const target = resolveLocalLink(relativePath, href);
+    if (target && !fs.existsSync(target)) {
+      errors.push(`${relativePath}: broken local link ${href}`);
+    }
+    const fragment = href.includes("#") ? href.split("#")[1] : "";
+    if (target && fragment) {
+      const targetHtml = fs.readFileSync(target, "utf8");
+      const escapedFragment = fragment.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+      if (!new RegExp(`\\bid=["']${escapedFragment}["']`, "i").test(targetHtml)) {
+        errors.push(`${relativePath}: broken local anchor ${href}`);
+      }
+    }
+  }
+
+  if (plainText.length < 1200) {
+    warnings.push(`${relativePath}: raw HTML text is only ${plainText.length} characters`);
+  }
+
+  results.push({
+    path: relativePath,
+    url: expectedUrl,
+    title,
+    descriptionLength: description.length,
+    robots,
+    canonical,
+    h1Count,
+    plainTextLength: plainText.length,
+    imageCount: images.length,
+    schemaTypes: [...new Set(schemaTypes.flat())]
+  });
+}
+
+const sitemap = read("sitemap.xml");
+const sitemapUrls = [...sitemap.matchAll(/<loc>([^<]+)<\/loc>/g)].map(match => match[1]);
+const pageUrls = publicPages.map(([, url]) => url);
+for (const url of pageUrls) {
+  if (!sitemapUrls.includes(url)) errors.push(`sitemap: missing ${url}`);
+}
+for (const url of sitemapUrls) {
+  if (!pageUrls.includes(url)) errors.push(`sitemap: unexpected public URL ${url}`);
+}
+
+const robotsTxt = read("robots.txt");
+if (!/Sitemap:\s+https:\/\/longhzu\.github\.io\/sitemap\.xml/i.test(robotsTxt)) {
+  errors.push("robots.txt: missing canonical sitemap declaration");
+}
+if (!/Disallow:\s+\/manage\.html/i.test(robotsTxt)) {
+  errors.push("robots.txt: manage.html is not disallowed");
+}
+
+const llms = read("llms.txt");
+if (!llms.includes("llms-full.txt")) {
+  warnings.push("llms.txt: does not link the published llms-full.txt corpus");
+}
+
+const duplicateTitles = results
+  .map(result => result.title)
+  .filter((title, index, all) => all.indexOf(title) !== index);
+if (duplicateTitles.length) errors.push(`duplicate titles: ${duplicateTitles.join(" | ")}`);
+
+const uniqueWarnings = [...new Set(warnings)];
+console.log(JSON.stringify({
+  summary: {
+    pagesChecked: results.length,
+    sitemapUrls: sitemapUrls.length,
+    errors: errors.length,
+    warnings: uniqueWarnings.length
+  },
+  pages: results,
+  errors,
+  warnings: uniqueWarnings
+}, null, 2));
+
+if (errors.length) process.exitCode = 1;

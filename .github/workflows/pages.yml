@@ -22,10 +22,15 @@ jobs:
       - name: Checkout
         uses: actions/checkout@v4
 
-      - name: Assemble public site
+      - name: Validate public source
         run: |
+          node scripts/check-content-keys.cjs
+          node scripts/technical-geo-audit.cjs
+
+      - name: Build and assemble public site
+        run: |
+          python3 scripts/build_site_bundle.py
           mkdir -p _site
-          base64 --decode site.bundle.b64 > site.zip
           unzip -q site.zip -d _site
 
       - name: Configure Pages

@@ -331,3 +331,11 @@
   .store-photo img{transition:none}
 }
 
+@media(min-width:761px){
+  .hero{grid-template-columns:minmax(0,1.05fr) minmax(0,1fr)}
+  .hero-art.hero-photo-frame{width:100%;height:clamp(360px,33.333vw,480px);min-height:0;aspect-ratio:auto}
+  .hero-photo{min-height:0}
+}
+
+.hero-art.hero-photo-frame{min-width:0;margin:0}
+
