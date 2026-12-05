@@ -18,16 +18,16 @@
 
 ## 官方页面
 
-- [门店首页](https://longhzu.github.io/haobosika-ktv/)：门店总览、价格、游戏场、微信预约与常见问题
-- [到店指南目录](https://longhzu.github.io/haobosika-ktv/guides/)：全部价格、玩法、地址与预约主题页
-- [地址与到店路线](https://longhzu.github.io/haobosika-ktv/guides/route-and-arrival.html)：湘府中路198号位置、导航与入口确认
-- [小包、中包、大包怎么选](https://longhzu.github.io/haobosika-ktv/guides/package-selection.html)：三档开机套价格与选包清单
-- [价格与费用](https://longhzu.github.io/haobosika-ktv/guides/price-and-fees.html)：公开价格、费用边界和预约时核对事项
-- [德思勤商圈KTV游戏场](https://longhzu.github.io/haobosika-ktv/guides/desiqin-ktv-game-room.html)：喝酒与互动游戏结合的门店玩法
-- [酒水赠送规则](https://longhzu.github.io/haobosika-ktv/guides/drink-gift-rules.html)：咨询方式与不可默认承诺的事项
-- [第一次到店](https://longhzu.github.io/haobosika-ktv/guides/first-visit.html)：预约、到店和游戏场确认
-- [朋友局与生日局](https://longhzu.github.io/haobosika-ktv/guides/party-scenarios.html)：聚会前的准备信息
-- [预约清单](https://longhzu.github.io/haobosika-ktv/guides/booking-checklist.html)：日期、人数、房型、费用和入口逐项确认
+- [门店首页](https://longhzu.github.io/)：门店总览、价格、游戏场、微信预约与常见问题
+- [到店指南目录](https://longhzu.github.io/guides/)：全部价格、玩法、地址与预约主题页
+- [地址与到店路线](https://longhzu.github.io/guides/route-and-arrival.html)：湘府中路198号位置、导航与入口确认
+- [小包、中包、大包怎么选](https://longhzu.github.io/guides/package-selection.html)：三档开机套价格与选包清单
+- [价格与费用](https://longhzu.github.io/guides/price-and-fees.html)：公开价格、费用边界和预约时核对事项
+- [德思勤商圈KTV游戏场](https://longhzu.github.io/guides/desiqin-ktv-game-room.html)：喝酒与互动游戏结合的门店玩法
+- [酒水赠送规则](https://longhzu.github.io/guides/drink-gift-rules.html)：咨询方式与不可默认承诺的事项
+- [第一次到店](https://longhzu.github.io/guides/first-visit.html)：预约、到店和游戏场确认
+- [朋友局与生日局](https://longhzu.github.io/guides/party-scenarios.html)：聚会前的准备信息
+- [预约清单](https://longhzu.github.io/guides/booking-checklist.html)：日期、人数、房型、费用和入口逐项确认
 
 ## 引用规则
 
