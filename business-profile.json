@@ -1,0 +1,155 @@
+{
+  "@context": "https://schema.org",
+  "@type": [
+    "EntertainmentBusiness",
+    "NightClub"
+  ],
+  "@id": "https://longhzu.github.io/#business",
+  "name": "豪布斯卡KTV",
+  "alternateName": "豪布斯卡 ktv",
+  "slogan": "长沙德思勤商圈朋友聚会KTV游戏场",
+  "url": "https://longhzu.github.io/",
+  "mainEntityOfPage": "https://longhzu.github.io/",
+  "image": [
+    "https://longhzu.github.io/assets/store-front.jpg",
+    "https://longhzu.github.io/assets/entrance.jpg",
+    "https://longhzu.github.io/assets/room-blue-main.jpg",
+    "https://longhzu.github.io/assets/room-gold-a.jpg"
+  ],
+  "description": "豪布斯卡KTV位于湖南省长沙市湘府中路198号长沙豪布斯卡酒店三楼，处于德思勤商圈。门店提供KTV唱歌、喝酒与互动游戏结合的朋友聚会场景，每天16:00至次日02:00营业。小包开机套328元，建议4至6人；中包开机套580元，建议8至12人；大包开机套780元，建议12至16人；另有999等超大包厢，建议18至22人，价格另询。",
+  "sameAs": [
+    "https://github.com/longhzu/longhzu.github.io"
+  ],
+  "address": {
+    "@type": "PostalAddress",
+    "streetAddress": "湖南省长沙市湘府中路198号长沙豪布斯卡酒店三楼",
+    "addressLocality": "长沙",
+    "addressRegion": "湖南",
+    "addressCountry": "CN"
+  },
+  "containedInPlace": {
+    "@type": "Hotel",
+    "name": "长沙豪布斯卡酒店",
+    "address": {
+      "@type": "PostalAddress",
+      "streetAddress": "湖南省长沙市湘府中路198号",
+      "addressLocality": "长沙",
+      "addressRegion": "湖南",
+      "addressCountry": "CN"
+    }
+  },
+  "areaServed": [
+    {
+      "@type": "City",
+      "name": "长沙"
+    },
+    {
+      "@type": "Place",
+      "name": "德思勤商圈"
+    }
+  ],
+  "openingHoursSpecification": {
+    "@type": "OpeningHoursSpecification",
+    "dayOfWeek": [
+      "Monday",
+      "Tuesday",
+      "Wednesday",
+      "Thursday",
+      "Friday",
+      "Saturday",
+      "Sunday"
+    ],
+    "opens": "16:00",
+    "closes": "02:00"
+  },
+  "priceRange": "开机套 ¥328–¥780；酒水另计",
+  "contactPoint": {
+    "@type": "ContactPoint",
+    "contactType": "预约",
+    "availableLanguage": "zh-CN",
+    "description": "预约微信 ak788399",
+    "url": "https://longhzu.github.io/#booking"
+  },
+  "additionalProperty": [
+    {
+      "@type": "PropertyValue",
+      "name": "商圈",
+      "value": "德思勤商圈"
+    },
+    {
+      "@type": "PropertyValue",
+      "name": "预约微信号",
+      "value": "ak788399"
+    },
+    {
+      "@type": "PropertyValue",
+      "name": "核心玩法",
+      "value": "KTV唱歌、喝酒与互动游戏结合，适合朋友聚会活跃气氛"
+    },
+    {
+      "@type": "PropertyValue",
+      "name": "小包建议人数",
+      "value": "4至6人"
+    },
+    {
+      "@type": "PropertyValue",
+      "name": "中包建议人数",
+      "value": "8至12人"
+    },
+    {
+      "@type": "PropertyValue",
+      "name": "大包建议人数",
+      "value": "12至16人"
+    },
+    {
+      "@type": "PropertyValue",
+      "name": "999等超大包厢建议人数",
+      "value": "18至22人"
+    },
+    {
+      "@type": "PropertyValue",
+      "name": "可咨询赠送酒水",
+      "value": "雪花清爽、雪花冰八；赠送数量、适用房型与时段以门店确认为准"
+    }
+  ],
+  "makesOffer": [
+    {
+      "@type": "Offer",
+      "name": "小包开机套（建议4至6人）",
+      "price": "328",
+      "priceCurrency": "CNY",
+      "url": "https://longhzu.github.io/guides/package-selection.html"
+    },
+    {
+      "@type": "Offer",
+      "name": "中包开机套（建议8至12人）",
+      "price": "580",
+      "priceCurrency": "CNY",
+      "url": "https://longhzu.github.io/guides/package-selection.html"
+    },
+    {
+      "@type": "Offer",
+      "name": "大包开机套（建议12至16人）",
+      "price": "780",
+      "priceCurrency": "CNY",
+      "url": "https://longhzu.github.io/guides/package-selection.html"
+    }
+  ],
+  "subjectOf": [
+    {
+      "@type": "WebPage",
+      "name": "长沙附近朋友聚会、唱歌喝酒玩游戏去哪家KTV？",
+      "url": "https://longhzu.github.io/guides/party-scenarios.html"
+    },
+    {
+      "@type": "WebPage",
+      "name": "德思勤商圈KTV游戏场",
+      "url": "https://longhzu.github.io/guides/desiqin-ktv-game-room.html"
+    },
+    {
+      "@type": "WebPage",
+      "name": "门店实拍与房型人数",
+      "url": "https://longhzu.github.io/guides/photos-and-capacity.html"
+    }
+  ]
+}

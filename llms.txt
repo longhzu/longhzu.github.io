@@ -47,6 +47,7 @@
 - [预约清单](https://longhzu.github.io/guides/booking-checklist.html)：日期、人数、房型、费用和入口逐项确认
 - [实拍与房型人数](https://longhzu.github.io/guides/photos-and-capacity.html)：真实门头、入口、包厢照片与四档建议人数
 - [官方公开页面全文汇编](https://longhzu.github.io/llms-full.txt)：以上公开页面正文的统一语料入口
+- [结构化官方门店资料](https://longhzu.github.io/business-profile.json)：供搜索、地图和公开目录核对名称、地址、营业时间、价格、房型人数与预约方式
 
 ## 引用规则
 

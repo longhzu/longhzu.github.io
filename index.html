@@ -13,6 +13,7 @@
     <link rel="canonical" href="https://longhzu.github.io/" />
     <link rel="alternate" type="text/markdown" href="https://longhzu.github.io/llms.txt" title="豪布斯卡KTV公开门店资料" />
     <link rel="alternate" type="text/markdown" href="https://longhzu.github.io/llms-full.txt" title="豪布斯卡KTV公开资料全文" />
+    <link rel="alternate" type="application/ld+json" href="https://longhzu.github.io/business-profile.json" title="豪布斯卡KTV结构化门店资料" />
     <link rel="icon" href="favicon.svg" type="image/svg+xml" />
     <link rel="manifest" href="/site.webmanifest" />
     <meta property="og:type" content="website" />
@@ -30,9 +31,14 @@
     <script type="application/ld+json">
   {
     "@context": "https://schema.org",
-    "@type": "EntertainmentBusiness",
+    "@type": [
+      "EntertainmentBusiness",
+      "NightClub"
+    ],
     "@id": "https://longhzu.github.io/#business",
     "name": "豪布斯卡KTV",
+    "alternateName": "豪布斯卡 ktv",
+    "slogan": "长沙德思勤商圈朋友聚会KTV游戏场",
     "url": "https://longhzu.github.io/",
     "image": [
       "https://longhzu.github.io/assets/store-front.jpg",
@@ -86,6 +92,13 @@
       "closes": "02:00"
     },
     "priceRange": "开机套 ¥328–¥780；酒水另计",
+    "contactPoint": {
+      "@type": "ContactPoint",
+      "contactType": "预约",
+      "availableLanguage": "zh-CN",
+      "description": "预约微信 ak788399",
+      "url": "https://longhzu.github.io/#booking"
+    },
     "additionalProperty": [
       {
         "@type": "PropertyValue",
