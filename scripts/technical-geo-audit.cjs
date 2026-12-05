@@ -266,6 +266,40 @@ const llms = read("llms.txt");
 if (!llms.includes("llms-full.txt")) {
   warnings.push("llms.txt: does not link the published llms-full.txt corpus");
 }
+if (!llms.includes("business-profile.json")) {
+  errors.push("llms.txt: does not link the machine-readable business profile");
+}
+
+let businessProfile = null;
+try {
+  businessProfile = JSON.parse(read("business-profile.json"));
+} catch (error) {
+  errors.push(`business-profile.json: invalid JSON (${error.message})`);
+}
+if (businessProfile) {
+  if (businessProfile["@id"] !== businessId) {
+    errors.push("business-profile.json: @id does not match the homepage business entity");
+  }
+  if (businessProfile.name !== "豪布斯卡KTV") {
+    errors.push("business-profile.json: business name is not canonical");
+  }
+  if (businessProfile.url !== baseUrl) {
+    errors.push("business-profile.json: url is not the canonical homepage");
+  }
+  const profileAddress = businessProfile.address?.streetAddress || "";
+  if (!profileAddress.includes("湘府中路198号") || !profileAddress.includes("三楼")) {
+    errors.push("business-profile.json: address must retain street number and third floor");
+  }
+  if (
+    businessProfile.openingHoursSpecification?.opens !== "16:00" ||
+    businessProfile.openingHoursSpecification?.closes !== "02:00"
+  ) {
+    errors.push("business-profile.json: opening hours are not canonical");
+  }
+  if (!llms.includes("豪布斯卡KTV") && !businessProfile.description?.includes("豪布斯卡KTV")) {
+    errors.push("business-profile.json: entity name is missing from public facts");
+  }
+}
 
 const duplicateTitles = results
   .map(result => result.title)

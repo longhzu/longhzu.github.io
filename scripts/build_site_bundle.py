@@ -23,6 +23,7 @@ PUBLIC_FILES = [
     "sitemap.xml",
     "llms.txt",
     "llms-full.txt",
+    "business-profile.json",
     "404.html",
     "4f954d6777eb40fca38760556db9a5af.txt",
     ".nojekyll",
