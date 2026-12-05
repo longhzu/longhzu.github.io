@@ -1,4 +1,8 @@
-# 豪布斯卡KTV GEO 预览站
+# 豪布斯卡KTV 官方门店页
+
+正式站点：<https://longhzu.github.io/>
+
+门店位于湖南省长沙市湘府中路198号长沙豪布斯卡酒店，营业时间为每天16:00至次日02:00，公开开机套价格为小包328元、中包580元、大包780元，通过微信 `ak788399` 预约。
 
 ## 查看
 
@@ -26,11 +30,12 @@
 
 ## 当前状态
 
-这是待核实预览版本。页面包含 `noindex,nofollow`，`robots.txt` 禁止抓取。补充并确认 `FACTS.md` 中的待确认信息后，才能部署为正式 GEO 页面。
+正式站点由 GitHub Pages 从 `main` 分支通过 GitHub Actions 发布。门店首页、8 个回答型指南页、站点地图和 AI 可读取资料均允许搜索抓取；内容设置页保留 `noindex`。具体楼层入口、房型人数、套餐内容、时长、酒水品牌数量和额外收费仍需向门店确认，页面不得补写。
 
 ## 文件
 
 - `index.html`：门店首页、游戏场、价格、预约和 FAQ。
+- `guides/`：8 个回答型 GEO 页面和指南目录。
 - `styles.css`：响应式样式。
 - `app.js`：房型切换和预约话术复制。
 - `manage.html`：微信号设置、复制入口和二维码上传页面。
@@ -41,3 +46,4 @@
 - `GEO_PLAN.md`：90 天 GEO 执行和 AI 测试方案。
 - `GEO_EXECUTION_STATUS.md`：网页、公网发布、外部来源和 AI 测试的实际完成状态。
 - `AI_TEST_MATRIX.md`：60 个 AI 搜索问题与测试记录口径。
+- `sitemap.xml`、`robots.txt`、`llms.txt`：搜索和 AI 抓取入口。
