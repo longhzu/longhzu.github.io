@@ -46,7 +46,7 @@
 
 - 已从最终源码重新生成 `site.zip` 和 `site.bundle.b64`。
 - GitHub Actions 会在后续提交时再次从源码构建，避免仓库内预构建副本与内容修改脱节。
-- 当前修改尚未提交、推送或发布；GitHub Pages 线上版本仍以部署状态为准。
+- 审计时，源码与部署包已进入本地提交 `4527acc`（`Strengthen non-brand GEO discovery signals`）；本地 `main` 仍领先当前的 `origin/main`，尚未由本次工作推送。GitHub Pages 线上版本仍以实际部署状态为准。
 
 如果之后继续修改内容并通过本地文件上传、离线压缩包或其他方式发布，发布前可重新运行：
 
@@ -62,7 +62,7 @@ python scripts/build_site_bundle.py
 
 ### 3. 商家实体已统一
 
-首页已为 `EntertainmentBusiness` 设置稳定 `@id`：`https://longhzu.github.io/#business`。多数指南仍在 `about` 中重复内嵌商家对象，只有 `party-scenarios.html` 让内嵌商家引用首页的同一个 `@id`。
+首页已为 `EntertainmentBusiness` 设置稳定 `@id`：`https://longhzu.github.io/#business`。原先多数指南会在 `about` 中重复内嵌商家对象，容易让同一门店表现为多个独立实体。
 
 现在所有指南页的 `about`、Article 作者和发布者都复用首页实体，避免同一门店在结构化数据中表现为多个不相关实体。指南目录的 CollectionPage 也使用同一引用。
 
