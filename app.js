@@ -114,6 +114,9 @@ function renderContent() {
   document.querySelectorAll("[data-aria-content]").forEach(element => {
     element.setAttribute("aria-label", getText(element.dataset.ariaContent, element.getAttribute("aria-label") || ""));
   });
+  document.querySelectorAll("[data-alt-content]").forEach(element => {
+    element.setAttribute("alt", getText(element.dataset.altContent, element.getAttribute("alt") || ""));
+  });
 
   const roomData = getRoomData();
   document.querySelectorAll("[data-site-price]").forEach(element => {
@@ -193,9 +196,18 @@ function renderContact() {
       opens: getText("openingTimeStart", "16:00"),
       closes: getText("openingTimeEnd", "02:00")
     };
-    data.additionalProperty = wechat
-      ? [{ "@type": "PropertyValue", name: "预约微信号", value: wechat }]
-      : [];
+    const property = (name, value) => ({ "@type": "PropertyValue", name, value });
+    data.additionalProperty = [
+      ...(wechat ? [property("预约微信号", wechat)] : []),
+      property("小包建议人数", getText("capacitySmallRange", "4–6人")),
+      property("中包建议人数", getText("capacityMediumRange", "8–12人")),
+      property("大包建议人数", getText("capacityLargeRange", "12–16人")),
+      property("999等超大包厢建议人数", getText("capacityXxlRange", "18–22人")),
+      property(
+        "可咨询赠送酒水",
+        `${getText("giftDrinkOneName", "雪花清爽")}、${getText("giftDrinkTwoName", "雪花冰八")}；赠送数量、适用房型与时段以门店确认为准`
+      )
+    ];
     const currencySymbol = getCurrencySymbol();
     data.priceRange = `${currencySymbol}${formatPrice(Math.min(...prices))}-${currencySymbol}${formatPrice(Math.max(...prices))}`;
     data.makesOffer = Object.values(roomData).map(room => ({

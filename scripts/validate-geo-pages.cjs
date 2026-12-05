@@ -10,7 +10,8 @@ const guidePaths = [
   "/guides/drink-gift-rules.html",
   "/guides/first-visit.html",
   "/guides/party-scenarios.html",
-  "/guides/booking-checklist.html"
+  "/guides/booking-checklist.html",
+  "/guides/photos-and-capacity.html"
 ];
 
 async function inspectPage(browser, viewport, path) {

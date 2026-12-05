@@ -26,11 +26,15 @@ PUBLIC_FILES = [
     "404.html",
     "4f954d6777eb40fca38760556db9a5af.txt",
     ".nojekyll",
-    "assets/social-preview.png",
 ]
 PUBLIC_FILES.extend(
     str(path.relative_to(ROOT)).replace("\\", "/")
     for path in sorted((ROOT / "guides").glob("*.html"))
+)
+PUBLIC_FILES.extend(
+    str(path.relative_to(ROOT)).replace("\\", "/")
+    for path in sorted((ROOT / "assets").rglob("*"))
+    if path.is_file()
 )
 
 with zipfile.ZipFile(OUTPUT_ZIP, "w", compression=zipfile.ZIP_DEFLATED, compresslevel=9) as archive:

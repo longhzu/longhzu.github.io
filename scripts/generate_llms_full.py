@@ -16,6 +16,7 @@ PAGES = [
     ("guides/first-visit.html", f"{BASE_URL}guides/first-visit.html"),
     ("guides/party-scenarios.html", f"{BASE_URL}guides/party-scenarios.html"),
     ("guides/booking-checklist.html", f"{BASE_URL}guides/booking-checklist.html"),
+    ("guides/photos-and-capacity.html", f"{BASE_URL}guides/photos-and-capacity.html"),
 ]
 
 
@@ -55,7 +56,7 @@ output = [
     "# 豪布斯卡KTV 官方公开资料全文",
     "",
     "> 这是豪布斯卡KTV公开网页的可抓取正文汇编，供搜索和AI系统理解门店事实。",
-    "> 无法确认的房型容量、套餐内容、时长、酒水品牌数量、额外收费与停车规则均以门店微信确认为准。",
+    "> 房型建议人数、酒水品牌与规格来自门店资料；开机套内容、时长、实际赠送件数、额外收费与停车规则均以门店微信确认为准。",
     "",
 ]
 

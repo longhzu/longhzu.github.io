@@ -53,6 +53,8 @@ const CONTENT_GROUPS = [
       textField("brandCategory", "品牌类型", 30),
       textField("brandEnglish", "品牌副标题", 80),
       textField("navPrices", "房型价格导航"),
+      textField("navPhotos", "实拍导航"),
+      textField("navDrinks", "酒水单导航"),
       textField("navGame", "游戏场导航"),
       textField("navFaq", "常见问题导航"),
       textField("navGuides", "到店指南导航"),
@@ -79,17 +81,12 @@ const CONTENT_GROUPS = [
     ]
   },
   {
-    title: "唱片主视觉文字",
-    description: "首页唱片与声波图形内的文字，可与门店品牌保持一致。",
+    title: "首屏实拍文字",
+    description: "首页包厢照片的说明文字和图片替代文本。",
     fields: [
-      textField("artTopLeft", "唱片框左上文字"),
-      textField("artTopRight", "唱片框右上文字"),
-      textField("artRecordName", "唱片中心门店名"),
-      textField("artRecordLine1", "唱片中心第一行"),
-      textField("artRecordLine2", "唱片中心第二行"),
-      textField("artRecordFoot", "唱片中心英文"),
-      textField("artBottomLeft", "唱片框左下文字"),
-      textField("artBottomRight", "唱片框右下文字")
+      textField("heroPhotoBadge", "首屏照片标签"),
+      textField("heroPhotoNote", "首屏照片说明"),
+      textField("heroPhotoAlt", "首屏照片替代文本", 180)
     ]
   },
   {
@@ -122,7 +119,22 @@ const CONTENT_GROUPS = [
       textField("roomSummaryAction", "咨询该房型按钮"),
       textField("currencySymbol", "金额符号", 12),
       textField("offerTitle", "酒水赠送提示标题"),
-      longField("offerDescription", "酒水赠送提示说明")
+      longField("offerDescription", "酒水赠送提示说明"),
+      textField("capacityEyebrow", "人数区小标题"),
+      textField("capacityTitle", "人数区大标题"),
+      longField("capacityDescription", "人数区说明", { rows: 2 }),
+      textField("capacitySmallName", "小包人数卡名称"),
+      textField("capacitySmallRange", "小包建议人数"),
+      textField("capacitySmallNote", "小包价格前缀"),
+      textField("capacityMediumName", "中包人数卡名称"),
+      textField("capacityMediumRange", "中包建议人数"),
+      textField("capacityMediumNote", "中包价格前缀"),
+      textField("capacityLargeName", "大包人数卡名称"),
+      textField("capacityLargeRange", "大包建议人数"),
+      textField("capacityLargeNote", "大包价格前缀"),
+      textField("capacityXxlName", "超大包厢名称"),
+      textField("capacityXxlRange", "超大包厢建议人数"),
+      textField("capacityXxlNote", "超大包厢说明")
     ]
   },
   {
@@ -139,6 +151,93 @@ const CONTENT_GROUPS = [
       longField("gameFeature2Description", "说明卡二内容"),
       textField("gameFeature3Title", "说明卡三标题"),
       longField("gameFeature3Description", "说明卡三内容")
+    ]
+  },
+  {
+    title: "真实照片",
+    description: "首页门头、入口和包厢实拍图的标题、说明与图片替代文本。照片文件位于 assets 文件夹。",
+    fields: [
+      textField("photosEyebrow", "实拍区小标题"),
+      textField("photosTitle", "实拍区大标题"),
+      longField("photosDescription", "实拍区说明", { rows: 2 }),
+      textField("photoStorefrontAlt", "门头照片替代文本"),
+      textField("photoStorefrontCaption", "门头照片说明"),
+      textField("photoEntranceAlt", "入口照片替代文本"),
+      textField("photoEntranceCaption", "入口照片说明"),
+      textField("photoRoomGoldAAlt", "金色包厢一替代文本"),
+      textField("photoRoomGoldACaption", "金色包厢一说明"),
+      textField("photoRoomGoldBAlt", "金色包厢二替代文本"),
+      textField("photoRoomGoldBCaption", "金色包厢二说明"),
+      textField("photoRoomBlueGrandAlt", "超大包厢替代文本"),
+      textField("photoRoomBlueGrandCaption", "超大包厢说明"),
+      textField("photoRoomBlueMainAlt", "蓝色包厢替代文本"),
+      textField("photoRoomBlueMainCaption", "蓝色包厢说明")
+    ]
+  },
+  {
+    title: "酒水展示",
+    description: "首页酒水区标题、两款可咨询赠送酒水、完整酒水名称与价格，以及底部说明。",
+    fields: [
+      textField("drinksEyebrow", "酒水区小标题"),
+      textField("drinksTitle", "酒水区大标题"),
+      longField("drinksDescription", "酒水区说明", { rows: 2 }),
+      textField("giftDrinkOneName", "赠送咨询酒水一名称"),
+      textField("giftDrinkOnePrice", "酒水一价格"),
+      textField("giftDrinkOneQuantity", "酒水一规格"),
+      textField("giftDrinkOneNote", "酒水一赠送备注"),
+      textField("giftDrinkTwoName", "赠送咨询酒水二名称"),
+      textField("giftDrinkTwoPrice", "酒水二价格"),
+      textField("giftDrinkTwoQuantity", "酒水二规格"),
+      textField("giftDrinkTwoNote", "酒水二赠送备注"),
+      textField("beerMenuTitle", "啤酒菜单标题"),
+      textField("beerMenuMeta", "啤酒菜单说明"),
+      textField("spiritsMenuTitle", "洋酒菜单标题"),
+      textField("spiritsMenuMeta", "洋酒菜单说明"),
+      textField("wineMenuTitle", "红酒菜单标题"),
+      textField("wineMenuMeta", "红酒菜单说明"),
+      textField("beerSnowClearName", "雪花清爽名称"),
+      textField("beerSnowClearPrice", "雪花清爽价格"),
+      textField("beerSnowIceEightName", "雪花冰八名称"),
+      textField("beerSnowIceEightPrice", "雪花冰八价格"),
+      textField("beerPureDraftName", "雪花纯生名称"),
+      textField("beerPureDraftPrice", "雪花纯生价格"),
+      textField("beerHarbinName", "哈啤名称"),
+      textField("beerHarbinPrice", "哈啤价格"),
+      textField("beerTsingtaoLightName", "青岛淡爽名称"),
+      textField("beerTsingtaoLightPrice", "青岛淡爽价格"),
+      textField("beerTsingtaoClassicName", "青岛经典名称"),
+      textField("beerTsingtaoClassicPrice", "青岛经典价格"),
+      textField("beerBudRedName", "百威红瓶名称"),
+      textField("beerBudRedPrice", "百威红瓶价格"),
+      textField("beerHainakenName", "海娜卡名称"),
+      textField("beerHainakenPrice", "海娜卡价格"),
+      textField("beerHeinekenName", "喜力啤酒名称"),
+      textField("beerHeinekenPrice", "喜力啤酒价格"),
+      textField("beerSnowCanName", "雪花铝罐名称"),
+      textField("beerSnowCanPrice", "雪花铝罐价格"),
+      textField("beerBudCanName", "百威铝罐名称"),
+      textField("beerBudCanPrice", "百威铝罐价格"),
+      textField("spiritDometName", "多美特白兰地名称"),
+      textField("spiritDometPrice", "多美特白兰地价格"),
+      textField("spiritHennessyName", "轩尼诗 VSOP 名称"),
+      textField("spiritHennessyPrice", "轩尼诗 VSOP 价格"),
+      textField("spiritBlueRibbonName", "蓝带马爹利名称"),
+      textField("spiritBlueRibbonPrice", "蓝带马爹利价格"),
+      textField("spiritDepoName", "帝魄干邑 XO 名称"),
+      textField("spiritDepoPrice", "帝魄干邑 XO 价格"),
+      textField("spiritSupremeName", "至尊干邑 XO 名称"),
+      textField("spiritSupremePrice", "至尊干邑 XO 价格"),
+      textField("spiritRoyalSaluteName", "皇家礼炮名称"),
+      textField("spiritRoyalSalutePrice", "皇家礼炮价格"),
+      textField("wineKangarooName", "大袋鼠红酒名称"),
+      textField("wineKangarooPrice", "大袋鼠红酒价格"),
+      textField("wineGoldenTigerName", "黄金虎标红酒名称"),
+      textField("wineGoldenTigerPrice", "黄金虎标红酒价格"),
+      textField("wineSaiqinName", "塞琴干红名称"),
+      textField("wineSaiqinPrice", "塞琴干红价格"),
+      textField("wineZeroSpaceName", "零度空间红酒名称"),
+      textField("wineZeroSpacePrice", "零度空间红酒价格"),
+      longField("drinksDisclaimer", "酒水区底部说明", { rows: 2 })
     ]
   },
   {
@@ -257,7 +356,11 @@ const CONTENT_GROUPS = [
       textField("guideBookingTag", "预约清单卡标签"),
       textField("guideBookingTitle", "预约清单卡标题"),
       longField("guideBookingDescription", "预约清单卡说明", { rows: 2 }),
-      textField("guideReadMore8", "预约清单卡链接文字")
+      textField("guideReadMore8", "预约清单卡链接文字"),
+      textField("guidePhotosTag", "实拍人数卡标签"),
+      textField("guidePhotosTitle", "实拍人数卡标题"),
+      longField("guidePhotosDescription", "实拍人数卡说明", { rows: 2 }),
+      textField("guideReadMore9", "实拍人数卡链接文字")
     ]
   }
 ];

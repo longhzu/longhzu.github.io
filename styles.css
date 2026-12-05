@@ -143,3 +143,191 @@
   .guide-library-card{min-height:0}
 }
 
+/* Verified store facts, photographs and drinks */
+.hero-photo-frame{min-height:0;aspect-ratio:16/11;background:#222}
+.hero-photo-frame:before{content:"";position:absolute;inset:0;z-index:1;pointer-events:none;background:linear-gradient(180deg,#0000 45%,#080808dc 100%)}
+.hero-photo{position:absolute;inset:0;display:block;width:100%;height:100%;object-fit:cover}
+.hero-photo-caption{position:absolute;z-index:2;left:24px;right:24px;bottom:22px;display:flex;align-items:flex-end;justify-content:space-between;gap:24px;font-size:12px;color:#eee8dc}
+.hero-photo-caption span{flex-shrink:0;padding:5px 9px;border:1px solid #ffffff73;border-radius:999px;background:#0b0b0bb8}
+.hero-photo-caption strong{max-width:62%;font-size:12px;font-weight:500;line-height:1.65;text-align:right}
+
+.photos-section{background:#f3efe7;color:#211f1b;--text:#211f1b;--muted:#65615a;--accent:#765225;--line:#cfc8bc;--surface:#fbf9f4}
+.photo-gallery{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:14px}
+.store-photo{position:relative;min-width:0;margin:0;overflow:hidden;border-radius:12px;background:#d9d3c8;aspect-ratio:4/3}
+.store-photo img{display:block;width:100%;height:100%;object-fit:cover;transition:transform 500ms ease}
+.store-photo:hover img{transform:scale(1.025)}
+.store-photo:after{content:"";position:absolute;inset:45% 0 0;background:linear-gradient(#0000,#080808d9);pointer-events:none}
+.store-photo figcaption{position:absolute;z-index:1;left:18px;right:18px;bottom:16px;display:grid;gap:3px;color:#fff;text-shadow:0 1px 10px #000}
+.store-photo figcaption span{font-size:10px;letter-spacing:1.5px;color:#e7c58e}
+.store-photo figcaption strong{font-size:14px;font-weight:600;line-height:1.5}
+.photo-storefront{grid-column:span 4;grid-row:span 2;aspect-ratio:auto;min-height:100%}
+.photo-storefront img{object-position:center}
+.photo-entrance{grid-column:span 8;aspect-ratio:16/9}
+.photo-room-gold-a,.photo-room-gold-b,.photo-room-blue-grand,.photo-room-blue-main{grid-column:span 4}
+
+.capacity-panel{margin-top:34px;padding-top:34px;border-top:1px solid var(--line)}
+.capacity-heading{display:flex;align-items:end;justify-content:space-between;gap:32px;margin-bottom:20px}
+.capacity-heading .eyebrow{margin-bottom:8px}
+.capacity-heading h3{margin:0;font-size:28px;line-height:1.35}
+.capacity-heading>p{max-width:430px;margin:0;color:var(--muted);font-size:13px}
+.capacity-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+.capacity-card{display:flex;flex-direction:column;min-height:154px;padding:20px;border:1px solid var(--line);border-radius:10px;background:#fbfaf6}
+.capacity-card>span{color:var(--muted);font-size:12px;letter-spacing:.8px}
+.capacity-card>strong{margin-block:auto;font-size:31px;line-height:1.2;color:#2b2822;letter-spacing:-1px}
+.capacity-card small{display:flex;justify-content:space-between;gap:8px;color:#6c675e;font-size:12px}
+.capacity-card small b{color:#2b2822;font-weight:600}
+.capacity-card-special{background:#28251f;color:#f4eee2;border-color:#28251f}
+.capacity-card-special>strong{color:#f4eee2}
+.capacity-card-special>span,.capacity-card-special small{color:#c8bfb0}
+
+.drink-section{background:#1b1a18;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.gift-drink-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin-bottom:28px}
+.gift-drink-card{position:relative;display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:8px 20px;padding:24px;border:1px solid #635541;border-radius:11px;background:linear-gradient(135deg,#30291f,#22201c)}
+.gift-drink-card>span{font-size:20px;font-weight:650}
+.gift-drink-card>strong{font-size:22px;color:var(--accent);font-variant-numeric:tabular-nums}
+.gift-drink-card>p{margin:0;color:var(--muted);font-size:13px}
+.gift-drink-card>small{grid-column:2;color:#e1c79f;font-size:12px;text-align:right}
+.drink-menu-grid{display:grid;gap:12px}
+.drink-menu{border:1px solid var(--line);border-radius:10px;background:#22211e;overflow:clip}
+.drink-menu summary{display:flex;align-items:center;justify-content:space-between;gap:16px;min-height:62px;padding:14px 18px;list-style:none}
+.drink-menu summary::-webkit-details-marker{display:none}
+.drink-menu summary:after{content:"+";color:var(--accent);font-size:20px}
+.drink-menu[open] summary:after{content:"−"}
+.drink-menu summary span{font-weight:650}
+.drink-menu summary small{margin-left:auto;color:var(--muted);font-size:12px;font-weight:400}
+.drink-table-wrap{overflow-x:auto;border-top:1px solid var(--line)}
+.drink-table{width:100%;border-collapse:collapse;font-size:14px}
+.drink-table th,.drink-table td{padding:12px 18px;border-bottom:1px solid #34332f;text-align:left}
+.drink-table th{color:var(--accent);font-size:11px;font-weight:500;letter-spacing:.8px;background:#1c1b19}
+.drink-table td:nth-child(2){white-space:nowrap;color:#e9e3d8}
+.drink-table tr:last-child td{border-bottom:0}
+.drink-table td:last-child{color:var(--muted);font-size:12px}
+.drink-disclaimer{margin:18px 0 0;color:#9e9a92;font-size:12px;line-height:1.8}
+
+@media(max-width:1000px){
+  .capacity-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .photo-room-gold-a,.photo-room-gold-b,.photo-room-blue-grand,.photo-room-blue-main{grid-column:span 6}
+}
+
+@media(max-width:760px){
+  .site-header nav{gap:22px;overflow-x:auto;justify-content:flex-start;padding:2px 0 8px;scrollbar-width:none}
+  .site-header nav::-webkit-scrollbar{display:none}
+  .hero-photo-frame{aspect-ratio:4/3}
+  .hero-photo-caption{left:16px;right:16px;bottom:14px;align-items:flex-start;flex-direction:column;gap:8px}
+  .hero-photo-caption strong{max-width:none;text-align:left}
+  .photo-gallery{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+  .photo-storefront,.photo-entrance,.photo-room-gold-a,.photo-room-gold-b,.photo-room-blue-grand,.photo-room-blue-main{grid-column:span 1;grid-row:auto;aspect-ratio:4/3;min-height:0}
+  .photo-storefront{grid-column:1/-1;aspect-ratio:4/3}
+  .capacity-heading{display:block}
+  .capacity-heading>p{margin-top:12px}
+  .capacity-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+  .capacity-card{min-height:136px;padding:16px}
+  .capacity-card>strong{font-size:27px}
+  .gift-drink-grid{grid-template-columns:1fr}
+  .drink-menu summary{padding-inline:14px}
+  .drink-table th,.drink-table td{padding:11px 14px}
+  .location-section{padding:24px;gap:16px}
+}
+
+@media(max-width:480px){
+  .photo-gallery{grid-template-columns:1fr}
+  .photo-storefront,.photo-entrance,.photo-room-gold-a,.photo-room-gold-b,.photo-room-blue-grand,.photo-room-blue-main{grid-column:1}
+  .capacity-grid{grid-template-columns:1fr}
+  .capacity-card{min-height:0;gap:12px}
+  .capacity-card>strong{margin-block:4px}
+  .gift-drink-card{grid-template-columns:1fr;padding:20px}
+  .gift-drink-card>small{grid-column:auto;text-align:left}
+  .drink-menu summary small{display:none}
+  .hero-photo-caption strong{font-size:11px}
+}
+
+/* Real-store visual system */
+.site-header nav{gap:22px}
+.hero-art.hero-photo-frame{min-height:480px;padding:0;background:#0d0d0c;display:block}
+.hero-photo{width:100%;height:100%;min-height:480px;object-fit:cover;object-position:center;display:block}
+.hero-photo-caption{position:absolute;left:22px;right:22px;bottom:20px;display:flex;align-items:flex-end;justify-content:space-between;gap:20px;padding:18px 20px;border:1px solid #ffffff26;border-radius:8px;background:#0e0e0ee8;backdrop-filter:blur(12px)}
+.hero-photo-caption span{flex-shrink:0;color:var(--accent);font-size:11px;letter-spacing:1.2px}
+.hero-photo-caption strong{max-width:260px;text-align:right;color:#e8e2d7;font-size:12px;font-weight:500;line-height:1.6}
+.photos-section{padding-block:88px;background:#1a1a18;color:#f5f2eb;--text:#f5f2eb;--muted:#b8b5af;--accent:#e7c58e;--line:#41403d;--surface:#202020;border-top:1px solid var(--line);border-bottom:1px solid var(--line);scroll-margin-top:24px}
+.photo-gallery{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));grid-auto-rows:190px;gap:12px}
+.store-photo{position:relative;margin:0;overflow:hidden;border:1px solid #4b4945;border-radius:10px;background:#10100f}
+.store-photo img{width:100%;height:100%;display:block;object-fit:cover;transition:transform .45s ease,filter .45s ease}
+.store-photo:hover img{transform:scale(1.025);filter:brightness(1.06)}
+.store-photo figcaption{position:absolute;left:0;right:0;bottom:0;display:flex;flex-direction:column;gap:2px;padding:42px 16px 14px;background:linear-gradient(transparent,#0a0a0ae8 62%);color:#fff}
+.store-photo figcaption span{color:var(--accent);font-size:10px;letter-spacing:1.1px}
+.store-photo figcaption strong{font-size:13px;font-weight:550;line-height:1.45}
+.photo-storefront{grid-column:span 4;grid-row:span 2}
+.photo-storefront img{object-position:center 72%}
+.photo-entrance{grid-column:span 3;grid-row:span 2}
+.photo-room-gold-a,.photo-room-gold-b{grid-column:span 5}
+.photo-room-blue-grand,.photo-room-blue-main{grid-column:span 6}
+.capacity-panel{margin-top:24px;padding:28px;border:1px solid #554b3c;border-radius:12px;background:#22211d}
+.capacity-heading{display:flex;align-items:flex-end;justify-content:space-between;gap:32px;margin-bottom:22px}
+.capacity-heading .eyebrow{margin-bottom:8px}
+.capacity-heading h3{margin:0;font-size:clamp(24px,3vw,36px);letter-spacing:-.7px}
+.capacity-heading>p{max-width:430px;margin:0;color:var(--muted);font-size:13px;line-height:1.75}
+.capacity-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+.capacity-card{display:flex;flex-direction:column;min-height:150px;padding:20px;border:1px solid #4d4a44;border-radius:9px;background:#191918}
+.capacity-card>span{color:var(--muted);font-size:13px}
+.capacity-card>strong{margin:8px 0 auto;color:var(--text);font-size:34px;line-height:1.2;letter-spacing:-1px}
+.capacity-card>small{margin-top:14px;color:var(--accent);font-size:13px}
+.capacity-card>small b{color:inherit;font-size:17px}
+.capacity-card-special{border-color:#756246;background:#29241c}
+.drink-section{padding-block:88px;background:#111110;scroll-margin-top:24px}
+.gift-drink-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.gift-drink-card{display:grid;grid-template-columns:1fr auto;gap:4px 18px;align-items:end;padding:26px;border:1px solid #66563e;border-radius:11px;background:linear-gradient(140deg,#2c261d,#1b1a18)}
+.gift-drink-card>span{grid-column:1/-1;color:var(--accent);font-size:12px;letter-spacing:1px}
+.gift-drink-card>strong{font-size:30px;font-weight:550;letter-spacing:-.7px}
+.gift-drink-card>p{margin:0;color:var(--muted);font-size:14px;text-align:right}
+.gift-drink-card>small{grid-column:1/-1;margin-top:16px;padding-top:14px;border-top:1px solid #5e523f;color:#ddd6ca;font-size:13px}
+.drink-menu-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:18px;align-items:start}
+.drink-menu{border:1px solid var(--line);border-radius:9px;background:#1c1c1a;overflow:hidden}
+.drink-menu summary{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:18px 20px;list-style:none;cursor:pointer}
+.drink-menu summary::-webkit-details-marker{display:none}
+.drink-menu summary:after{content:"+";color:var(--accent);font-size:22px}
+.drink-menu[open] summary:after{content:"−"}
+.drink-menu summary span{font-size:17px;font-weight:600}
+.drink-menu summary small{color:var(--muted);font-size:11px;margin-left:auto}
+.drink-table-wrap{overflow-x:auto;border-top:1px solid var(--line)}
+.drink-table{width:100%;border-collapse:collapse}
+.drink-table th,.drink-table td{padding:12px 14px;border-bottom:1px solid #353431;text-align:left;font-size:13px;line-height:1.55}
+.drink-table th{color:var(--accent);font-size:11px;letter-spacing:.6px}
+.drink-table td:last-child{color:var(--muted);font-size:11px}
+.drink-table tr:last-child td{border-bottom:0}
+.drink-disclaimer{margin:18px 0 0;color:var(--muted);font-size:12px;line-height:1.8}
+
+@media(max-width:1000px){
+  .photo-gallery{grid-auto-rows:170px}
+  .capacity-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+
+@media(max-width:760px){
+  .site-header nav{justify-content:flex-start;gap:22px;overflow-x:auto;white-space:nowrap;scrollbar-width:none}
+  .site-header nav::-webkit-scrollbar{display:none}
+  .hero-art.hero-photo-frame{min-height:0;aspect-ratio:4/3;margin-top:2px}
+  .hero-photo{min-height:0}
+  .hero-photo-caption{left:12px;right:12px;bottom:12px;padding:12px}
+  .hero-photo-caption strong{max-width:190px;font-size:10px}
+  .photos-section,.drink-section{padding-block:54px}
+  .photo-gallery{grid-template-columns:repeat(2,minmax(0,1fr));grid-auto-rows:165px}
+  .store-photo,.photo-storefront,.photo-entrance,.photo-room-gold-a,.photo-room-gold-b,.photo-room-blue-grand,.photo-room-blue-main{grid-column:auto;grid-row:auto}
+  .capacity-heading{align-items:flex-start;flex-direction:column;gap:12px}
+  .gift-drink-grid,.drink-menu-grid{grid-template-columns:1fr}
+  .gift-drink-card>strong{font-size:26px}
+}
+
+@media(max-width:480px){
+  .hero-art.hero-photo-frame{min-height:0;aspect-ratio:1/1}
+  .hero-photo-caption{align-items:flex-start;flex-direction:column;gap:5px}
+  .hero-photo-caption strong{max-width:none;text-align:left}
+  .photo-gallery{grid-template-columns:1fr;grid-auto-rows:230px}
+  .capacity-panel{padding:20px}
+  .capacity-grid{grid-template-columns:1fr}
+  .capacity-card{min-height:132px}
+  .gift-drink-card{padding:20px}
+}
+
+@media(prefers-reduced-motion:reduce){
+  .store-photo img{transition:none}
+}
+
