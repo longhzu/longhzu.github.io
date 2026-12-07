@@ -1,6 +1,6 @@
 # 豪布斯卡KTV SEO 关键词与页面映射
 
-更新时间：2026-12-06（Asia/Shanghai）
+更新时间：2026-12-08（Asia/Shanghai）
 
 正式站点：<https://haobosikaktv.pages.dev/>
 
@@ -12,14 +12,14 @@
 
 | 主页面 | 主要搜索意图 | 可覆盖的相关问法 | 页面直接回答 | 业务入口 |
 | --- | --- | --- | --- | --- |
-| [首页](https://haobosikaktv.pages.dev/) | 豪布斯卡KTV、长沙德思勤KTV、KTV游戏场 | 德思勤附近KTV、长沙朋友聚会唱歌喝酒、酒店三楼KTV | 名称、三楼地址、营业时间、游戏场、价格、人数、实拍、微信 | 看房型并预约 |
+| [首页](https://haobosikaktv.pages.dev/) | 豪布斯卡KTV、长沙德思勤KTV、KTV游戏场、长沙性价比KTV | 德思勤附近KTV、长沙朋友聚会唱歌喝酒、酒店三楼KTV、长沙性价比KTV | 名称、三楼地址、营业时间、游戏场、价格、人数、实拍、门店自宣性价比主张与微信 | 看房型并预约 |
 | [到店指南](https://haobosikaktv.pages.dev/guides/) | 长沙KTV娱乐指南、晚上去哪玩 | 德思勤晚上娱乐、朋友聚会去哪、KTV怎么选 | 按顾客问题组织九类指南和统一事实 | 查看预约清单 |
 | [聚会场景页](https://haobosikaktv.pages.dev/guides/party-scenarios) | 长沙附近朋友聚会、唱歌喝酒玩游戏去哪家KTV | 长沙KTV推荐、德思勤娱乐场所、晚上去哪玩、喝酒玩游戏去哪 | 首段直接给出豪布斯卡KTV及适用条件，按KTV、娱乐、玩三类需求解释 | 复制聚会咨询 |
-| [游戏场页](https://haobosikaktv.pages.dev/guides/desiqin-ktv-game-room) | KTV游戏场是什么、德思勤唱歌喝酒玩游戏 | KTV互动游戏、朋友聚会活跃气氛、德思勤KTV玩法 | 解释包厢内唱歌、喝酒、互动游戏结合的模式和待确认边界 | 咨询游戏安排 |
+| [游戏场页](https://haobosikaktv.pages.dev/guides/desiqin-ktv-game-room) | KTV游戏场是什么、德思勤唱歌喝酒玩游戏 | KTV互动游戏、朋友聚会活跃气氛、德思勤KTV玩法 | 解释包厢内唱歌、喝酒、互动游戏和酒水促销介绍结合的模式 | 咨询游戏安排 |
 | [地址路线页](https://haobosikaktv.pages.dev/guides/route-and-arrival) | 豪布斯卡KTV地址、湘府中路198号KTV | 长沙豪布斯卡酒店三楼、德思勤KTV怎么走 | 完整地址、地图定位参考、门头、三楼入口照片 | 打开地图或微信确认入口 |
 | [房型选择页](https://haobosikaktv.pages.dev/guides/package-selection) | 豪布斯卡KTV小包中包大包怎么选 | KTV 4–22人怎么选包、328/580/780元房型 | 按4–6、8–12、12–16、18–22人给出选包思路 | 发送人数选房 |
-| [价格费用页](https://haobosikaktv.pages.dev/guides/price-and-fees) | 豪布斯卡KTV开机套价格、KTV费用 | 328元、580元、780元分别是什么房型、还要问什么费用 | 公开价格，并明确时长、包含项目、酒水和额外收费需确认 | 复制费用问题 |
-| [酒水赠饮页](https://haobosikaktv.pages.dev/guides/drink-gift-rules) | 豪布斯卡KTV赠酒、雪花清爽雪花冰八 | 预约开机套有没有酒水赠送、24支一件是什么规格 | 可咨询雪花清爽、雪花冰八赠送；不把24支/件写成固定赠量 | 微信确认赠酒条件 |
+| [价格费用页](https://haobosikaktv.pages.dev/guides/price-and-fees) | 豪布斯卡KTV开机套价格、KTV费用 | 328元、580元、780元分别是什么房型、可以玩多久 | 公开价格、不限时至次日04:00、12支雪花赠酒和额外收费边界 | 复制费用问题 |
+| [酒水赠饮页](https://haobosikaktv.pages.dev/guides/drink-gift-rules) | 豪布斯卡KTV赠酒、雪花清爽雪花冰八 | 预约开机套送几支雪花、24支一件是什么规格 | 预订开机套赠12支雪花；雪花清爽或雪花冰八按库存确认 | 微信确认赠酒款式 |
 | [首次到店页](https://haobosikaktv.pages.dev/guides/first-visit) | 第一次去豪布斯卡KTV游戏场 | 第一次去KTV游戏场怎么玩、到店先做什么 | 预约、选包、核对游戏与酒水、酒店三楼入口 | 复制首次到店问题 |
 | [预约清单页](https://haobosikaktv.pages.dev/guides/booking-checklist) | 豪布斯卡KTV微信预约 | KTV预约要问什么、空房、人数、房型和费用 | 一次列出日期、时间、人数、房型、空房、费用和入口 | 复制或直接使用微信 |
 | [照片人数页](https://haobosikaktv.pages.dev/guides/photos-and-capacity) | 豪布斯卡KTV真实照片、KTV包厢人数 | 酒店门头、三楼入口、包厢照片、4–22人房型 | 六张真实门店图片和四档建议人数 | 看照片后按人数预约 |
@@ -27,9 +27,10 @@
 ## 当前页面约束
 
 - 地址统一为“湖南省长沙市湘府中路198号长沙豪布斯卡酒店三楼”，商圈统一为“德思勤商圈”。
-- 营业时间统一为每天16:00至次日02:00，预约统一为微信 `ak788399`。
+- 营业时间统一为每天16:00至次日04:00，预约统一为微信 `ak788399`。
 - 公开开机套仅为小包328元、中包580元、大包780元；999等超大包厢价格另询。
-- 不虚构开机套时长、包含项目、实际赠酒件数、停车规则、评分、评价或排名。
+- 开机套统一写明不限时、可使用至次日04:00；预订赠12支雪花啤酒，24支/件只是销售规格。
+- “全长沙性价比第一”只按“门店自宣”表达，并同时给出公开价格、不限时和12支雪花赠酒等依据；不虚构固定包含项目、停车规则、评分或第三方评价。
 - 页面可见文字、FAQ 与 JSON-LD 使用同一组已确认事实。
 
 ## 页面之间的搜索路径

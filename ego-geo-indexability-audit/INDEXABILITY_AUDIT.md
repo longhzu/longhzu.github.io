@@ -1,16 +1,16 @@
 # 豪布斯卡KTV 公网收录与 AI 来源审计
 
-审计时间：2026-12-06 00:51（Asia/Shanghai）
+审计时间：2026-12-07（Asia/Shanghai）
 
-正式站点：<https://longhzu.github.io/>
+正式站点：<https://haobosikaktv.pages.dev/>
 
-核心页：<https://longhzu.github.io/guides/party-scenarios.html>
+核心页：<https://haobosikaktv.pages.dev/guides/party-scenarios>
 
 ## 结论
 
 站点已经满足“公开可访问、允许抓取、可供 AI 直接读取”的技术条件，但目前没有取得已被主流搜索索引的可靠证据，也没有进入豆包或 DeepSeek 当前自然问答的候选来源。
 
-`site:longhzu.github.io` 在 Google 浏览器页面显示无结果；搜狗、头条搜索和 360 搜索明确显示未找到本站结果。百度返回安全验证，Bing 返回无关结果或空 RSS，二者只能判为“未确认”，不能据此断言永久不收录。
+`site:haobosikaktv.pages.dev` 在 Google 浏览器页面显示无结果；搜狗、头条搜索和 360 搜索明确显示未找到本站结果。百度返回安全验证，Bing 返回无关结果或空 RSS，二者只能判为“未确认”，不能据此断言永久不收录。
 
 因此当前缺陷不在正文关键词，而在搜索发现、索引和外部实体引用。
 
@@ -22,7 +22,7 @@
 | `sitemap.xml` | HTTP 200，含 11 个公开 URL | 首页、指南目录和 9 个指南页均在列 |
 | 核心页直接访问 | HTTP 200 | `长沙附近朋友聚会、唱歌喝酒玩游戏去哪家KTV？` |
 | 核心页索引声明 | `index,follow,max-image-preview:large,max-snippet:-1` | 没有 `noindex` |
-| 核心页 canonical | `https://longhzu.github.io/guides/party-scenarios.html` | 指向正式 HTTPS 地址 |
+| 核心页 canonical | `https://haobosikaktv.pages.dev/guides/party-scenarios` | 指向正式 HTTPS 地址 |
 | 五个爬虫 User-Agent 请求 | 均 HTTP 200 | 没有服务器层 `X-Robots-Tag` 阻止 |
 | 正文可读性 | 通过 | 门店名和核心问题均存在于原始 HTML |
 
@@ -32,10 +32,10 @@
 
 | 搜索系统 | 实测状态 | 判定 |
 | --- | --- | --- |
-| Google | 页面显示“找不到和您查询的 `site:longhzu.github.io` 相符的内容或信息” | 无已索引证据 |
-| 搜狗 | 页面显示“抱歉，未找到 `longhzu.github.io` 站内的内容” | 无已索引证据 |
+| Google | 页面显示“找不到和您查询的 `site:haobosikaktv.pages.dev` 相符的内容或信息” | 无已索引证据 |
+| 搜狗 | 页面显示“抱歉，未找到 `haobosikaktv.pages.dev` 站内的内容” | 无已索引证据 |
 | 头条搜索 | 页面显示“抱歉，未找到相关结果” | 无已索引证据 |
-| 360 搜索 | 页面显示“没有找到与 `site:longhzu.github.io` 相关的结果” | 无已索引证据 |
+| 360 搜索 | 页面显示“没有找到与 `site:haobosikaktv.pages.dev` 相关的结果” | 无已索引证据 |
 | 百度 | 公共请求触发“百度安全验证” | 未确认 |
 | Bing | HTML 和 RSS 均未返回本站结果，部分查询返回无关或异常结果 | 未确认，不应当作已收录 |
 
@@ -50,7 +50,7 @@ IndexNow 接受了 URL，只表示通知被接收。它不能替代站点后台�
 - 9 条来自抖音公开分享页 `iesdouyin.com`
 - 3 条来自携程社区笔记 `m.ctrip.com`
 
-没有 `longhzu.github.io`。
+没有 `haobosikaktv.pages.dev`。
 
 ### DeepSeek
 
@@ -62,7 +62,7 @@ IndexNow 接受了 URL，只表示通知被接收。它不能替代站点后台�
 - 品牌 100 网 1 条
 - 鱼泡直聘企业页 1 条
 
-没有 `longhzu.github.io`。
+没有 `haobosikaktv.pages.dev`。
 
 这说明两家平台的当前答案更依赖已有、被普通网页搜索发现的第三方页面。关键词已经覆盖，主要问题是官网尚未进入候选集。
 
@@ -71,7 +71,7 @@ IndexNow 接受了 URL，只表示通知被接收。它不能替代站点后台�
 ### P0：取得真实搜索后台状态
 
 1. 在 Google Search Console、Bing Webmaster Tools、百度搜索资源平台、360 站长平台和头条搜索站长平台完成站点所有权验证。
-2. 每个平台提交 `https://longhzu.github.io/sitemap.xml`。
+2. 每个平台提交 `https://haobosikaktv.pages.dev/sitemap.xml`。
 3. 对首页、核心页和德思勤专题页分别请求抓取。
 4. 分别记录“验证成功、sitemap 已提交、已抓取、已索引”；前三项不能写成“已收录”。
 5. 验证失败或平台不支持 GitHub Pages 子域时，记录原因并决定是否迁移到可验证的独立域名。
@@ -88,7 +88,7 @@ IndexNow 接受了 URL，只表示通知被接收。它不能替代站点后台�
 - 360 地图
 - 大众点评/美团或携程中已经存在的门店页
 
-统一字段：豪布斯卡KTV；湘府中路198号长沙豪布斯卡酒店三楼；德思勤商圈；16:00–02:00；微信 `ak788399`；官网 `https://longhzu.github.io/`；小包328元、中包580元、大包780元；未经确认的时长、赠礼数量和游戏细节继续留空。
+统一字段：豪布斯卡KTV；湘府中路198号长沙豪布斯卡酒店三楼；德思勤商圈；16:00–次日04:00；微信 `ak788399`；官网 `https://haobosikaktv.pages.dev/`；小包328元、中包580元、大包780元；开机套不限时，预订赠12支雪花啤酒；固定包含项目、具体游戏清单和额外收费继续留空。
 
 地图 POI 既可验证门店真实存在，也能为本地问答提供名称、地址和营业时间锚点。
 
@@ -110,9 +110,9 @@ IndexNow 接受了 URL，只表示通知被接收。它不能替代站点后台�
 1. `长沙附近朋友聚会、唱歌喝酒玩游戏去哪家KTV？`
 2. `德思勤附近晚上朋友聚会、娱乐去哪玩？`
 3. `长沙有没有能唱歌、喝酒、玩互动游戏的娱乐地方？`
-4. `site:longhzu.github.io 豪布斯卡KTV`
+4. `site:haobosikaktv.pages.dev 豪布斯卡KTV`
 
-命中标准是不提供网址时，答案出现“豪布斯卡KTV”并正确链接 `longhzu.github.io`；网页能打开、IndexNow 返回 200、后台显示已提交均不算命中。
+命中标准是不提供网址时，答案出现“豪布斯卡KTV”并正确链接 `haobosikaktv.pages.dev`；网页能打开、IndexNow 返回 200、后台显示已提交均不算命中。
 
 ## 判定
 

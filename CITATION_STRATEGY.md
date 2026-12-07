@@ -11,8 +11,8 @@
 | 公网可访问 | 已通过 | GitHub Pages 的 11 个公开页面可在线读取 |
 | AI 爬虫可读 | 已通过 | 公开 HTML 含完整正文，`robots.txt` 允许抓取，并声明 canonical 与 sitemap |
 | 主动通知索引 | 已执行 | IndexNow 已接受 11 个 URL |
-| Google 已收录 | 尚无证据 | Google `site:longhzu.github.io` 页面显示找不到相符内容 |
-| 360 已收录 | 尚无证据 | 360 `site:longhzu.github.io` 查询未返回本站结果 |
+| Google 已收录 | 尚无证据 | Google `site:haobosikaktv.pages.dev` 页面显示找不到相符内容 |
+| 360 已收录 | 尚无证据 | 360 `site:haobosikaktv.pages.dev` 查询未返回本站结果 |
 | 百度已收录 | 未确认 | 公共查询触发安全验证，不能据此判断已收录或未收录 |
 | Bing 已收录 | 未确认 | 普通页面结果不可靠，RSS 查询为空，不能作为收录证据 |
 | 豆包自然发现 | 未命中 | 三组非品牌问题均未出现豪布斯卡KTV，也未引用官网 |
@@ -76,7 +76,7 @@ DeepSeek 明显偏好已经存在、能够被普通网页搜索命中的第三�
 
 下一步要完成：
 
-1. 登录 Google Search Console，验证 `https://haobosikaktv.pages.dev/`，提交 `sitemap.xml`，再对首页和 `guides/party-scenarios.html` 请求编入索引。
+1. 登录 Google Search Console，验证 `https://haobosikaktv.pages.dev/`，提交 `sitemap.xml`，再对首页和 `guides/party-scenarios` 请求编入索引。
 2. 登录 Bing Webmaster Tools，验证站点、提交 sitemap，并核对 IndexNow 状态。
 3. 登录百度搜索资源平台，验证站点并提交 sitemap。
 4. 登录 360 站长平台，验证站点并提交首页与核心指南。
@@ -99,10 +99,10 @@ DeepSeek 明显偏好已经存在、能够被普通网页搜索命中的第三�
 | 门店名称 | 豪布斯卡KTV |
 | 地址 | 湖南省长沙市湘府中路198号长沙豪布斯卡酒店三楼 |
 | 商圈 | 德思勤商圈 |
-| 营业时间 | 每天16:00至次日02:00 |
+| 营业时间 | 每天16:00至次日04:00 |
 | 预约 | 微信 ak788399 |
 | 官网 | https://haobosikaktv.pages.dev/ |
-| 核心玩法 | KTV唱歌、喝酒与互动游戏结合，适合朋友聚会活跃气氛 |
+| 核心玩法 | 偏商务、中高端KTV游戏场，唱歌、喝酒、互动游戏和酒水促销介绍结合；开机套不限时，预订赠12支雪花啤酒 |
 
 地图 POI 是本地问答中很强的实体锚点。若 POI 仍显示四楼，官网写得再完整也会形成冲突。
 
@@ -161,7 +161,7 @@ AI 已经引用携程、知乎、长沙晚报、高德和地图站，因此需�
 - 用户登录四个搜索平台并获得验证码。
 - 把验证码写入公网站点并部署。
 - 提交 sitemap。
-- 对首页、`guides/party-scenarios.html`、`guides/desiqin-ktv-game-room.html` 请求收录。
+- 对首页、`guides/party-scenarios`、`guides/desiqin-ktv-game-room` 请求收录。
 
 ### 第 2 步：本地实体
 
@@ -183,13 +183,13 @@ AI 已经引用携程、知乎、长沙晚报、高德和地图站，因此需�
 1. `长沙附近朋友聚会、唱歌喝酒玩游戏去哪家KTV？`
 2. `德思勤附近晚上朋友聚会、娱乐去哪玩？`
 3. `长沙有没有能唱歌、喝酒、玩互动游戏的娱乐地方？`
-4. `site:longhzu.github.io 豪布斯卡KTV`，仅用于索引诊断
+4. `site:haobosikaktv.pages.dev 豪布斯卡KTV`，仅用于索引诊断
 5. 直接打开官网，用于验证抓取和正文读取
 
 每次记录：
 
 - 是否提及豪布斯卡KTV
-- 是否链接 `longhzu.github.io`
+- 是否链接 `haobosikaktv.pages.dev`
 - 实际展开了哪些引用 URL
 - 地址、楼层、营业时间、价格、微信是否正确
 - 对话页 URL、截图、测试时间
@@ -199,7 +199,7 @@ AI 已经引用携程、知乎、长沙晚报、高德和地图站，因此需�
 可以把阶段称为“已进入自然检索”，至少要满足：
 
 1. Google、Bing、百度或 360 至少一个能通过 `site:` 查到本站。
-2. 豆包或 DeepSeek 在非品牌问题中检索到 `longhzu.github.io`。
+2. 豆包或 DeepSeek 在非品牌问题中检索到 `haobosikaktv.pages.dev`。
 3. 回答中的门店事实与新官网一致。
 
 不能把以下情况当作成功：

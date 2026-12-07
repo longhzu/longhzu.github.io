@@ -1,6 +1,6 @@
 # 豪布斯卡KTV 技术 SEO 与 GEO 审计
 
-审计时间：2026-12-06 06:33（Asia/Shanghai）
+审计时间：2026-12-08（Asia/Shanghai）
 
 正式站点：<https://haobosikaktv.pages.dev/>
 
@@ -18,7 +18,7 @@
 | 公网错误 | 0 |
 | 元数据差异 | 0 |
 
-渲染审计检查了 1920、1440、1024、768、375、320 像素宽度，没有水平溢出、控制台错误、资源加载失败、缺图替代文本或 JSON-LD 解析错误。最小正文页面为 1489 个字符。
+渲染审计检查了 1920、1440、1024、768、375、320 像素宽度，没有水平溢出、控制台错误、资源加载失败、缺图替代文本或 JSON-LD 解析错误。最小正文页面为 1509 个字符。
 
 ## 搜索基础设施
 
@@ -44,9 +44,9 @@
 
 ## IndexNow
 
-2026-12-06 06:33 对最终生产版重新提交 11 个 canonical URL。`api.indexnow.org` 返回 HTTP 200，原始结果在：
+2026-12-08 00:12 前后对包含最新门店事实的生产版重新提交 11 个 canonical URL。`api.indexnow.org` 返回 HTTP 200，原始结果在：
 
-`C:/Users/Administrator/Documents/ChatGPT/geo/.ego/seo-geo-final-20261206/result-indexnow.json`
+`C:/Users/Administrator/Documents/ChatGPT/geo/.ego/business-facts-20261208/result-indexnow.json`
 
 IndexNow HTTP 200 只表示通知被接口接收，不等于搜索引擎已经抓取、收录或排名。
 

@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updatedAt": "2026-12-06T06:33:18+08:00",
+  "updatedAt": "2026-12-08T03:38:00+08:00",
   "site": {
     "homepage": "https://haobosikaktv.pages.dev/",
     "coreIntentPage": "https://haobosikaktv.pages.dev/guides/party-scenarios",
@@ -14,20 +14,26 @@
     "sitemapPresent": true,
     "indexNowAccepted": true,
     "lastIndexNowSubmission": {
-      "checkedAt": "2026-12-05T22:33:13Z",
+      "checkedAt": "2026-12-07T16:12:42.720Z",
       "httpStatus": 200,
-      "submittedUrlCount": 11
+      "submittedUrlCount": 11,
+      "evidence": ".ego/business-facts-20261208/result-indexnow.json",
+      "note": "IndexNow acceptance confirms notification delivery only, not search indexing or AI recommendation."
     },
     "businessProfilePublished": true,
     "cloudflarePagesProductionDeploymentConfirmed": true,
     "liveVerification": {
-      "checkedAt": "2026-12-05T22:31:27Z",
+      "checkedAt": "2026-12-07T16:11:59.697Z",
       "pagesChecked": 11,
       "resourcesChecked": 9,
+      "pagesMatched": 11,
+      "resourcesMatched": 9,
       "errors": 0,
       "metadataMismatches": 0,
       "guideBreadcrumbCoverage": "9/9",
-      "oldDomainReferencesInLiveSite": 0
+      "oldDomainReferencesInLiveSite": 0,
+      "manageNoindexConfirmed": true,
+      "missingPageStatus": 404
     },
     "legacyGithubRedirect": {
       "implemented": true,
@@ -124,29 +130,39 @@
     "detailDocument": "MAPS_EXECUTION_STATUS.md"
   },
   "latestAiTest": {
-    "date": "2026-12-06",
-    "testedAt": "2026-12-05T22:21:00Z",
-    "queries": [
+    "date": "2026-12-08",
+    "testedAt": "2026-12-07T16:14:47.453Z",
+    "testedThrough": "2026-12-07T19:37:44.678Z",
+    "stage": "after_20261208_production_deploy_and_indexnow_resubmission",
+    "nonBrandQueries": [
       "长沙附近朋友聚会、唱歌喝酒玩游戏去哪家KTV？",
-      "德思勤商圈晚上想喝酒、玩互动游戏、适合朋友聚会，去哪家KTV？",
-      "长沙KTV游戏场是什么？德思勤附近哪里能玩？"
+      "德思勤晚上想找偏商务中高端的KTV，朋友聚会唱歌喝酒玩游戏，最好不限时并赠雪花啤酒，去哪家？"
     ],
-    "stage": "after_final_clean_url_production_deploy",
     "doubao": {
-      "tests": 3,
-      "coreUrl": "https://www.doubao.com/chat/38458568537165570",
+      "tests": 2,
       "brandMentioned": false,
-      "officialSiteCited": false
+      "officialSiteCited": false,
+      "conversationUrls": [
+        "https://www.doubao.com/chat/38458897325648386",
+        "https://www.doubao.com/chat/38459019675583490"
+      ]
     },
     "deepseek": {
-      "tests": 3,
-      "coreUrl": "https://chat.deepseek.com/a/chat/s/33d0baa6-fca4-4688-8357-2829014ae437",
+      "tests": 2,
       "brandMentioned": false,
-      "officialSiteCited": false
+      "officialSiteCited": false,
+      "conversationUrls": [
+        "https://chat.deepseek.com/a/chat/s/27f88ce3-4807-489e-b3d3-9d6cd2faee09",
+        "https://chat.deepseek.com/a/chat/s/b8a978fb-ae5f-478b-bb63-215f28694ddc"
+      ]
     },
     "evidence": [
-      ".ego/seo-geo-final-20261206/result-ai-core.json",
-      ".ego/seo-geo-final-20261206/result-ai-followups.json"
+      ".ego/business-facts-20261208/result-ai-core.json",
+      ".ego/business-facts-20261208/doubao-core-20261208.png",
+      ".ego/business-facts-20261208/doubao-desiqin-20261208.png",
+      ".ego/business-facts-20261208/deepseek-core-20261208.png",
+      ".ego/business-facts-20261208/deepseek-desiqin-20261208.png",
+      "AI_NINTH_ROUND_RESULTS.md"
     ]
   },
   "ownerActionsRequired": [

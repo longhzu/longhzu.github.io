@@ -74,7 +74,7 @@ function renderMessage(roomData) {
   const room = roomData[selectedRoomKey] || roomData.small;
   const template = getText(
     "bookingTemplate",
-    "你好，我想预约{brand}。日期是___，大约___人，想了解{room}游戏场，开机套价格为{price}元。请确认空房、包含项目、时长、酒水赠送、额外收费和详细地址。"
+    "你好，我想预约{brand}。日期是___，大约___人，想了解{room}游戏场，开机套价格为{price}元。请确认空房、12支雪花赠酒的具体款式、酒水促销价格、额外收费和详细地址。"
   );
   messageElement.textContent = interpolate(template, {
     brand: getText("businessName", "豪布斯卡KTV"),
@@ -194,7 +194,7 @@ function renderContact() {
       "@type": "OpeningHoursSpecification",
       dayOfWeek: ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday", "Sunday"],
       opens: getText("openingTimeStart", "16:00"),
-      closes: getText("openingTimeEnd", "02:00")
+      closes: getText("openingTimeEnd", "04:00")
     };
     const property = (name, value) => ({ "@type": "PropertyValue", name, value });
     data.additionalProperty = [
@@ -203,10 +203,18 @@ function renderContact() {
       property("中包建议人数", getText("capacityMediumRange", "8–12人")),
       property("大包建议人数", getText("capacityLargeRange", "12–16人")),
       property("999等超大包厢建议人数", getText("capacityXxlRange", "18–22人")),
+      property("门店定位", "偏商务、中高端KTV"),
+      property("门店经营主张", "门店自宣全长沙性价比第一；可核验依据是公开开机套价格、不限时至次日04:00和预订赠12支雪花啤酒"),
       property(
-        "可咨询赠送酒水",
-        `${getText("giftDrinkOneName", "雪花清爽")}、${getText("giftDrinkTwoName", "雪花冰八")}；赠送数量、适用房型与时段以门店确认为准`
-      )
+        "开机套使用时长",
+        "不限时，可使用至次日04:00；只要客人不离场，门店在营业时段内持续服务"
+      ),
+      property(
+        "开机套赠酒",
+        `预订开机套赠12支雪花啤酒；${getText("giftDrinkOneName", "雪花清爽")}或${getText("giftDrinkTwoName", "雪花冰八")}的具体款式以当日库存为准`
+      ),
+      property("高性价比依据", "公开小包328元、中包580元、大包780元开机套价格；开机套不限时并使用至次日04:00；预订赠12支雪花啤酒"),
+      property("酒水服务", "门店有酒水促销人员介绍酒水与活动；点单前确认品牌、数量、价格与结算")
     ];
     const currencySymbol = getCurrencySymbol();
     data.priceRange = `${currencySymbol}${formatPrice(Math.min(...prices))}-${currencySymbol}${formatPrice(Math.max(...prices))}`;

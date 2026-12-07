@@ -1,6 +1,6 @@
 # 豪布斯卡KTV 技术 GEO 审计
 
-审计时间：2026-12-06（Asia/Shanghai）
+审计时间：2026-12-08（Asia/Shanghai）
 
 审计对象：<https://haobosikaktv.pages.dev/> 及当前工作区中的 11 个公开页面。
 
@@ -59,7 +59,7 @@ python scripts/build_site_bundle.py
 
 ### 2. 指南页 Article 实体完整
 
-9 个指南文章页现在都为 Article 提供稳定的 `@id`、正式 `url`、`mainEntityOfPage`、`datePublished`、`dateModified`、`author` 与 `publisher`。时间统一使用本次公开资料更新日期 `2026-12-05`。
+9 个指南文章页现在都为 Article 提供稳定的 `@id`、正式 `url`、`mainEntityOfPage`、`datePublished`、`dateModified`、`author` 与 `publisher`。本轮 `dateModified` 统一为 `2026-12-08`，`datePublished` 保持 `2026-12-05`。
 
 ### 3. 商家实体已统一
 
@@ -95,9 +95,9 @@ canonical、Open Graph URL、sitemap、robots、JSON-LD、`llms.txt` 与 `llms-f
 
 ## 内容边界
 
-网站对未确认事实的处理是合格的：开机套时长、包含项目、实际赠酒件数、适用条件、额外收费和停车方式均明确要求预约确认，没有把 24 支/件写成固定赠送数量。
+网站对已确认事实与待确认事实的区分是清晰的：公开写明16:00至次日04:00营业、开机套不限时、预订赠12支雪花啤酒、偏商务中高端定位、互动游戏和酒水促销介绍；营业时段内客人不离场时门店持续提供服务。雪花款式、固定包含项目、其他额外收费和停车方式仍要求预约确认，没有把24支/件的销售规格写成赠酒数量。“全长沙性价比第一”只以“门店自宣”出现，不伪装第三方排名。
 
-这些缺失项仍会限制 AI 回答完整度。取得门店确认后，应同步更新正文、FAQ、JSON-LD 和 `FACTS.md`，避免不同页面口径不一致。
+仍未确认的固定包含项目、具体收费与停车规则会限制 AI 回答完整度。取得门店确认后，应同步更新正文、FAQ、JSON-LD 和 `FACTS.md`，避免不同页面口径不一致。
 
 ## 复现命令
 

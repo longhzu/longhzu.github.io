@@ -322,9 +322,43 @@ for (const [relativePath, expectedUrl] of publicPages) {
       if (!serializedBusiness.includes("https://github.com/longhzu/longhzu.github.io")) {
         errors.push("index.html: public source repository is not declared through subjectOf");
       }
+      for (const requiredFact of [
+        "偏商务、中高端",
+        "不限时",
+        "次日04:00",
+        "客人不离场",
+        "12支雪花"
+      ]) {
+        if (!serializedBusiness.includes(requiredFact)) {
+          errors.push(`index.html: business schema is missing confirmed fact ${requiredFact}`);
+        }
+      }
+      if (/赠送?\s*(?:24|二十四)支|赠送一件/.test(serializedBusiness)) {
+        errors.push("index.html: 24 bottles is a sales package size and must not be described as the gift quantity");
+      }
     }
     if (!websiteSchema || websiteSchema.inLanguage !== "zh-CN") {
       errors.push("index.html: missing canonical WebSite entity");
+    }
+    if (!plainText.includes("不限时") || !plainText.includes("12支雪花")) {
+      errors.push("index.html: confirmed opening duration or gift quantity is missing from visible copy");
+    }
+  }
+
+  if (relativePath === "index.html" || relativePath === "guides/party-scenarios.html") {
+    if (!plainText.includes("不限时") || !plainText.includes("次日04:00") || !plainText.includes("12支雪花")) {
+      errors.push(`${relativePath}: core intent page is missing confirmed duration or gift facts`);
+    }
+    if (plainText.includes("全长沙性价比第一")) {
+      const hasSelfClaimAttribution = /门店(?:经营方)?自宣/.test(plainText);
+      const hasPublicValueEvidence = ["328", "580", "780", "不限时", "12支雪花"].every(fact =>
+        plainText.includes(fact)
+      );
+      if (!hasSelfClaimAttribution || !hasPublicValueEvidence) {
+        errors.push(
+          `${relativePath}: absolute ranking claim must be labelled as a merchant self-claim and supported by public price, duration and gift facts`
+        );
+      }
     }
   }
 
@@ -457,9 +491,23 @@ if (businessProfile) {
   }
   if (
     businessProfile.openingHoursSpecification?.opens !== "16:00" ||
-    businessProfile.openingHoursSpecification?.closes !== "02:00"
+    businessProfile.openingHoursSpecification?.closes !== "04:00"
   ) {
     errors.push("business-profile.json: opening hours are not canonical");
+  }
+  const profileText = JSON.stringify(businessProfile);
+  for (const requiredFact of [
+    "偏商务、中高端",
+    "不限时",
+    "次日04:00",
+    "12支雪花"
+  ]) {
+    if (!profileText.includes(requiredFact)) {
+      errors.push(`business-profile.json: missing confirmed fact ${requiredFact}`);
+    }
+  }
+  if (/赠送?\s*(?:24|二十四)支|赠送一件/.test(profileText)) {
+    errors.push("business-profile.json: 24 bottles must not be described as the gift quantity");
   }
   if (
     businessProfile.geo?.latitude !== 28.118729 ||

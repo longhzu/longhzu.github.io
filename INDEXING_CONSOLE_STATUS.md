@@ -1,13 +1,13 @@
 # 新域名索引与站长平台状态
 
-更新时间：2026-12-06 06:33（Asia/Shanghai）
+更新时间：2026-12-08（Asia/Shanghai）
 
 ## 已验证
 
 - 新域名：<https://haobosikaktv.pages.dev/>
 - 首页、`sitemap.xml`、`robots.txt`、`llms.txt` 和 `business-profile.json` 均返回 HTTP 200。
 - 上述公开响应不再引用旧域名 `longhzu.github.io`。
-- `sitemap.xml` 中的 11 个 canonical URL 已于最终生产发布后提交 IndexNow，接口返回 HTTP 200。
+- `sitemap.xml` 中的 11 个 canonical URL 已于 2026-12-07 23:46 前后的最新生产发布后提交 IndexNow，接口返回 HTTP 200。
 - 最终公网核验中 11/11 页面、9/9 发现文件与源码一致，元数据差异与错误均为 0。
 - 本次同时复检了首页、`robots.txt`、`sitemap.xml`、`business-profile.json`、`llms.txt`、核心意图页和 IndexNow 密钥文件，全部返回 HTTP 200；站点地图没有旧域名 URL。
 - Bing 已通过 IndexNow 收到本次更新通知。这不等于已确认收录。
@@ -49,6 +49,7 @@
 - 百度账号资料弹窗截图：`.ego/geo-index-console-new-domain-20261206/baidu-account-required.png`
 - 平台审计脚本：`.ego/geo-index-console-new-domain-20261206/round-01.mjs`
 - IndexNow 提交脚本：`.ego/round-indexnow-submit-new-domain-20261206.mjs`
-- 最终 IndexNow 提交结果：`.ego/seo-geo-final-20261206/result-indexnow.json`
+- 最新 IndexNow 提交结果：`.ego/business-facts-20261207/result-indexnow.json`
+- 最新豆包与 DeepSeek 自然搜索复测：`.ego/business-facts-20261207/result-ai-*.json`、`AI_EIGHTH_ROUND_RESULTS.md`
 - 自动提交与公开搜索复查脚本：`.ego/search-index-execution-20261206/round-03-indexnow.mjs`、`.ego/search-index-execution-20261206/round-04-search-status.mjs`
 - 04:44 百度账号资料阻断截图：`.ego/search-index-execution-20261206/baidu-account-required.png`

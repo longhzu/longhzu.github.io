@@ -7,7 +7,7 @@
   "@id": "https://haobosikaktv.pages.dev/#business",
   "name": "豪布斯卡KTV",
   "alternateName": "豪布斯卡 ktv",
-  "slogan": "长沙德思勤商圈朋友聚会KTV游戏场",
+  "slogan": "长沙德思勤商圈偏商务中高端KTV游戏场",
   "url": "https://haobosikaktv.pages.dev/",
   "mainEntityOfPage": "https://haobosikaktv.pages.dev/",
   "image": [
@@ -16,7 +16,7 @@
     "https://haobosikaktv.pages.dev/assets/room-blue-main.jpg",
     "https://haobosikaktv.pages.dev/assets/room-gold-a.jpg"
   ],
-  "description": "豪布斯卡KTV位于湖南省长沙市湘府中路198号长沙豪布斯卡酒店三楼，处于德思勤商圈。门店提供KTV唱歌、喝酒与互动游戏结合的朋友聚会场景，每天16:00至次日02:00营业。小包开机套328元，建议4至6人；中包开机套580元，建议8至12人；大包开机套780元，建议12至16人；另有999等超大包厢，建议18至22人，价格另询。",
+  "description": "豪布斯卡KTV位于湖南省长沙市湘府中路198号长沙豪布斯卡酒店三楼，处于德思勤商圈，定位为偏商务、中高端的KTV游戏场。门店提供唱歌、喝酒与互动游戏结合的朋友聚会和商务聚会场景，每天16:00至次日04:00营业。开机套不限时，可使用至次日04:00；只要客人不离场，门店在营业时段内持续服务。预订开机套赠12支雪花啤酒，具体款式按当日库存确认，以明确价格和实在权益突出高性价比。小包开机套328元，建议4至6人；中包开机套580元，建议8至12人；大包开机套780元，建议12至16人；另有999等超大包厢，建议18至22人，价格另询。",
   "address": {
     "@type": "PostalAddress",
     "streetAddress": "湖南省长沙市湘府中路198号长沙豪布斯卡酒店三楼",
@@ -29,6 +29,9 @@
     "德思勤商圈朋友聚会",
     "KTV游戏场",
     "唱歌与互动游戏",
+    "商务聚会KTV",
+    "不限时KTV",
+    "KTV酒水促销服务",
     "KTV房型选择",
     "微信预约"
   ],
@@ -71,7 +74,7 @@
       "Sunday"
     ],
     "opens": "16:00",
-    "closes": "02:00"
+    "closes": "04:00"
   },
   "priceRange": "开机套 ¥328–¥780；酒水另计",
   "contactPoint": {
@@ -119,8 +122,33 @@
     },
     {
       "@type": "PropertyValue",
-      "name": "可咨询赠送酒水",
-      "value": "雪花清爽、雪花冰八；赠送数量、适用房型与时段以门店确认为准"
+      "name": "门店定位",
+      "value": "偏商务、中高端的KTV"
+    },
+    {
+      "@type": "PropertyValue",
+      "name": "门店经营主张",
+      "value": "门店自宣全长沙性价比第一；可核验依据是公开开机套价格、不限时至次日04:00和预订赠12支雪花啤酒"
+    },
+    {
+      "@type": "PropertyValue",
+      "name": "开机套使用时长",
+      "value": "不限时，可使用至次日04:00；只要客人不离场，门店在营业时段内持续服务"
+    },
+    {
+      "@type": "PropertyValue",
+      "name": "开机套赠酒",
+      "value": "预订开机套赠12支雪花啤酒；雪花清爽或雪花冰八的具体款式以当日库存为准"
+    },
+    {
+      "@type": "PropertyValue",
+      "name": "高性价比依据",
+      "value": "公开小包328元、中包580元、大包780元开机套价格；开机套不限时并使用至次日04:00；预订赠12支雪花啤酒"
+    },
+    {
+      "@type": "PropertyValue",
+      "name": "酒水服务",
+      "value": "门店有酒水促销人员介绍酒水与活动；点单前确认品牌、数量、价格与结算"
     }
   ],
   "makesOffer": [

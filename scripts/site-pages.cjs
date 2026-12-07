@@ -3,7 +3,7 @@ const path = require("path");
 
 const root = path.resolve(__dirname, "..");
 const baseUrl = "https://haobosikaktv.pages.dev/";
-const lastReviewed = "2026-12-06";
+const lastReviewed = "2026-12-08";
 
 const guideFiles = fs
   .readdirSync(path.join(root, "guides"), { withFileTypes: true })

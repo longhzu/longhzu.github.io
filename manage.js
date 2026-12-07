@@ -36,7 +36,7 @@ const CONTENT_GROUPS = [
       longField("streetAddress", "详细街道地址", { rows: 2 }),
       textField("openingHours", "营业时间展示文字", 100),
       textField("openingTimeStart", "结构化数据开始时间（如 16:00）", 5),
-      textField("openingTimeEnd", "结构化数据结束时间（如 02:00）", 5),
+      textField("openingTimeEnd", "结构化数据结束时间（如 04:00）", 5),
       textField("metaTitle", "浏览器标签标题", 120),
       longField("metaDescription", "搜索摘要", { rows: 4 })
     ]
@@ -176,16 +176,16 @@ const CONTENT_GROUPS = [
   },
   {
     title: "酒水展示",
-    description: "首页酒水区标题、两款可咨询赠送酒水、完整酒水名称与价格，以及底部说明。",
+    description: "首页酒水区标题、12支雪花赠酒款式、完整酒水名称与价格，以及底部说明。",
     fields: [
       textField("drinksEyebrow", "酒水区小标题"),
       textField("drinksTitle", "酒水区大标题"),
       longField("drinksDescription", "酒水区说明", { rows: 2 }),
-      textField("giftDrinkOneName", "赠送咨询酒水一名称"),
+      textField("giftDrinkOneName", "开机套赠酒款式一名称"),
       textField("giftDrinkOnePrice", "酒水一价格"),
       textField("giftDrinkOneQuantity", "酒水一规格"),
       textField("giftDrinkOneNote", "酒水一赠送备注"),
-      textField("giftDrinkTwoName", "赠送咨询酒水二名称"),
+      textField("giftDrinkTwoName", "开机套赠酒款式二名称"),
       textField("giftDrinkTwoPrice", "酒水二价格"),
       textField("giftDrinkTwoQuantity", "酒水二规格"),
       textField("giftDrinkTwoNote", "酒水二赠送备注"),
@@ -283,7 +283,7 @@ const CONTENT_GROUPS = [
   },
   {
     title: "位置与常见问题",
-    description: "到店提示与五组问答。没有确认的信息继续保留为预约时确认。",
+    description: "到店提示与五组问答。未确认的信息继续保留为预约时确认。",
     fields: [
       textField("locationEyebrow", "位置区小标题"),
       textField("locationTitle", "位置区标题"),
@@ -291,6 +291,7 @@ const CONTENT_GROUPS = [
       textField("openingHoursLabel", "营业时间标签"),
       longField("locationDescription", "位置说明", { rows: 2 }),
       textField("locationCta", "到店路线按钮"),
+      textField("locationMapCta", "地图导航按钮"),
       textField("faqEyebrow", "FAQ 小标题"),
       textField("faqTitle", "FAQ 大标题"),
       textField("faq1Question", "问题一"),
@@ -572,7 +573,7 @@ function validateContent() {
     } else if (timeKeys.has(control.dataset.contentKey) && !/^([01]\d|2[0-3]):[0-5]\d$/.test(control.value.trim())) {
       control.setAttribute("aria-invalid", "true");
       const error = document.querySelector(`[data-field-error="${control.dataset.contentKey}"]`);
-      if (error) error.textContent = "请使用 24 小时制时间，例如 16:00 或 02:00。";
+      if (error) error.textContent = "请使用 24 小时制时间，例如 16:00 或 04:00。";
       firstInvalid ||= control;
     }
   });
